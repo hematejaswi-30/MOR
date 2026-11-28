@@ -1,0 +1,20 @@
+{
+  "name": "mor-kolkata-bus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mor (মোড়) — Bengali-first route, fare, and crowd-verified live-ride intelligence for Kolkata buses",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "server": "node server/index.js",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "test": "node --test shared/router.test.js server/antiSpoof.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

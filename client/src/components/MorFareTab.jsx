@@ -1,0 +1,177 @@
+import React, { useMemo } from 'react';
+import { IndianRupee, Info } from 'lucide-react';
+import { ROUTES } from '@shared/kolkataTransitData.js';
+import { calculateFare, getStopById } from '@shared/router.js';
+
+export function MorFareTab({
+  lang,
+  routeId,
+  setRouteId,
+  fromStopId,
+  setFromStopId,
+  toStopId,
+  setToStopId
+}) {
+  const route = useMemo(
+    () => ROUTES.find((r) => r.id === routeId) || ROUTES[0],
+    [routeId]
+  );
+
+  const validFrom = route.stopIds.includes(fromStopId) ? fromStopId : route.stopIds[0];
+  const validTo =
+    route.stopIds.includes(toStopId) && toStopId !== validFrom
+      ? toStopId
+      : route.stopIds[route.stopIds.length - 1];
+
+  const fromIdx = route.stopIds.indexOf(validFrom);
+  const toIdx = route.stopIds.indexOf(validTo);
+  const hopCount = Math.max(1, Math.abs(toIdx - fromIdx));
+
+  const fare = calculateFare(route.operatorType, hopCount);
+
+  return (
+    <div className="stack">
+      <div className="card stack">
+        <div>
+          <h2 style={{ margin: 0, fontSize: '1.05rem' }}>
+            Mor Fare • {lang === 'bn' ? 'অফলাইন স্টেজ ভাড়া ক্যালকুলেটর' : 'Offline Stage-Wise Fare Calculator'}
+          </h2>
+          <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#475569' }}>
+            {lang === 'bn'
+              ? 'সরকারি বিজ্ঞাপিত ভাড়া এবং বাস্তবে কন্ডাক্টর যে ভাড়া নেন—দুটিই স্পষ্টভাবে দেখানো হয়েছে।'
+              : 'Shows both notified official stage slabs and typical ground fares charged on private & minibus routes.'}
+          </p>
+        </div>
+
+        <div className="grid-2">
+          <div>
+            <label className="field-label">{lang === 'bn' ? 'বাস রুট বেছে নিন' : 'Select Bus Route'}</label>
+            <select
+              className="select-input"
+              value={route.id}
+              onChange={(e) => {
+                const next = ROUTES.find((r) => r.id === e.target.value);
+                setRouteId(e.target.value);
+                if (next) {
+                  setFromStopId(next.stopIds[0]);
+                  setToStopId(next.stopIds[next.stopIds.length - 1]);
+                }
+              }}
+            >
+              {ROUTES.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.number} ({r.operatorType}) — {lang === 'bn' ? r.nameBn : r.nameEn}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div>
+              <label className="field-label">{lang === 'bn' ? 'ওঠার মোড়' : 'Board At'}</label>
+              <select
+                className="select-input"
+                value={validFrom}
+                onChange={(e) => setFromStopId(e.target.value)}
+              >
+                {route.stopIds.map((id) => {
+                  const s = getStopById(id);
+                  return (
+                    <option key={id} value={id}>
+                      {lang === 'bn' ? s?.nameBn : s?.nameEn}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+            <div>
+              <label className="field-label">{lang === 'bn' ? 'নামার মোড়' : 'Get Off At'}</label>
+              <select
+                className="select-input"
+                value={validTo}
+                onChange={(e) => setToStopId(e.target.value)}
+              >
+                {route.stopIds.map((id) => {
+                  const s = getStopById(id);
+                  return (
+                    <option key={id} value={id}>
+                      {lang === 'bn' ? s?.nameBn : s?.nameEn}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid-2">
+          <div className="card" style={{ background: '#0f172a', color: '#fff', boxShadow: 'none' }}>
+            <div style={{ fontSize: '0.76rem', color: '#facc15', fontWeight: 700, textTransform: 'uppercase' }}>
+              {lang === 'bn' ? 'বাস্তবে প্রচলিত ভাড়া' : 'Typical Ground Fare'}
+            </div>
+            <div style={{ fontSize: '2.1rem', fontWeight: 800, margin: '6px 0' }}>
+              <IndianRupee size={24} style={{ verticalAlign: 'middle' }} />
+              {fare.typicalFareInr}
+            </div>
+            <div style={{ fontSize: '0.82rem', color: '#cbd5e1' }}>
+              {hopCount} {lang === 'bn' ? 'স্টপ' : 'stops'} • {fare.stages}{' '}
+              {lang === 'bn' ? 'ভাড়ার ধাপ (Stage)' : 'fare stage(s)'} • {route.operatorType}
+            </div>
+          </div>
+
+          <div className="card" style={{ background: '#f8fafc', boxShadow: 'none' }}>
+            <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 700, textTransform: 'uppercase' }}>
+              {lang === 'bn' ? 'সরকারি বিজ্ঞাপিত স্ল্যাব' : 'Official Notified Slab'}
+            </div>
+            <div style={{ fontSize: '2.1rem', fontWeight: 800, margin: '6px 0', color: '#334155' }}>
+              <IndianRupee size={24} style={{ verticalAlign: 'middle' }} />
+              {fare.officialFareInr}
+            </div>
+            <div style={{ fontSize: '0.82rem', color: '#475569' }}>
+              <Info size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+              {lang === 'bn' ? fare.fareGapNoteBn : fare.fareGapNoteEn}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="card">
+        <h3 style={{ marginTop: 0, fontSize: '0.95rem' }}>
+          {lang === 'bn' ? 'স্টেজ অনুযায়ী ভাড়ার তুলনা' : 'Stage Slab Comparison (Starter Reference)'}
+        </h3>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+            <thead>
+              <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2ddd2', color: '#475569' }}>
+                <th style={{ padding: '8px 6px' }}>{lang === 'bn' ? 'ধাপ' : 'Stages'}</th>
+                <th style={{ padding: '8px 6px' }}>Private (Official / Typical)</th>
+                <th style={{ padding: '8px 6px' }}>Minibus (Official / Typical)</th>
+                <th style={{ padding: '8px 6px' }}>AC Shuttle</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[1, 2, 3, 4].map((st) => {
+                const hops = st * 2;
+                const p = calculateFare('Private', hops);
+                const m = calculateFare('Minibus', hops);
+                const a = calculateFare('AC Shuttle', hops);
+                return (
+                  <tr key={st} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <td style={{ padding: '8px 6px', fontWeight: 700 }}>Stage {st}</td>
+                    <td style={{ padding: '8px 6px' }}>
+                      ₹{p.officialFareInr} / <strong>₹{p.typicalFareInr}</strong>
+                    </td>
+                    <td style={{ padding: '8px 6px' }}>
+                      ₹{m.officialFareInr} / <strong>₹{m.typicalFareInr}</strong>
+                    </td>
+                    <td style={{ padding: '8px 6px' }}>₹{a.typicalFareInr}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
