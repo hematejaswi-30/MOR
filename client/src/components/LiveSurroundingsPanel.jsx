@@ -160,6 +160,13 @@ export function LiveSurroundingsPanel({
             {userLocation && Number.isFinite(userLocation.lat) && (
               <div style={{ fontSize: '0.72rem', marginTop: 2 }}>
                 {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}
+                {!userLocation.isManual && userLocation.accuracy > 1500 && (
+                  <span style={{ color: '#b45309', fontWeight: 600 }}>
+                    {lang === 'bn'
+                      ? ` • আনুমানিক Wi-Fi/IP লোকেশন (±${Math.max(1, Math.round(userLocation.accuracy / 1000))} কিমি) — সঠিক জায়গা দিতে Change চাপুন`
+                      : ` • Approx. Wi-Fi/IP fix (±${Math.max(1, Math.round(userLocation.accuracy / 1000))} km) — tap Change to pin exact place`}
+                  </span>
+                )}
               </div>
             )}
           </div>

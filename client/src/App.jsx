@@ -30,6 +30,42 @@ import { LiveSurroundingsPanel } from './components/LiveSurroundingsPanel.jsx';
 const CACHE_KEY = 'mor_kolkata_transit_cache_v1';
 const COMMUNITY_CACHE_KEY = 'mor_community_reports_v1';
 const SESSION_KEY = 'mor_commuter_session_v1';
+const MANUAL_LOC_KEY = 'mor_manual_location_v1';
+
+const LANDMARK_COORDS = [
+  {
+    keys: ['manipal', 'tim college', 'techno india', 'techno', 'iem', 'sector v', 'sector 5'],
+    nameEn: 'Manipal / TIM / Techno India (Sector V)',
+    nameBn: 'মণিপাল / টিআইএম / টেকনো ইন্ডিয়া (সেক্টর ৫)',
+    lat: 22.57585,
+    lng: 88.43135,
+    stopId: 'wb_techno_india'
+  },
+  {
+    keys: ['uem', 'biswa bangla', 'new town', 'action area'],
+    nameEn: 'New Town / Biswa Bangla Gate',
+    nameBn: 'নিউ টাউন / বিশ্ব বাংলা গেট',
+    lat: 22.5797,
+    lng: 88.4596,
+    stopId: 'biswa_bangla'
+  },
+  {
+    keys: ['manipal hospital', 'amri', 'salt lake stadium', 'broadway'],
+    nameEn: 'Manipal Hospital / Salt Lake',
+    nameBn: 'মণিপাল হাসপাতাল / সল্টলেক',
+    lat: 22.5679,
+    lng: 88.4112,
+    stopId: 'karunamoyee'
+  },
+  {
+    keys: ['jadavpur university', 'ju', '8b'],
+    nameEn: 'Jadavpur University (8B Bus Stand)',
+    nameBn: 'যাদবপুর বিশ্ববিদ্যালয় (৮বি)',
+    lat: 22.4989,
+    lng: 88.3714,
+    stopId: 'jadavpur'
+  }
+];
 
 export default function App() {
   const [lang, setLang] = useState('en');
@@ -103,12 +139,20 @@ export default function App() {
 
     const onPos = (pos) => {
       const { latitude, longitude, accuracy, heading } = pos.coords;
-      setUserLocation({
-        lat: latitude,
-        lng: longitude,
-        accuracy: Math.round(accuracy || 0),
-        heading: Number.isFinite(heading) ? heading : null,
-        updatedAt: Date.now()
+      const acc = Math.round(accuracy || 0);
+
+      setUserLocation((prev) => {
+        // Avoid replacing a precise fix with a coarse desktop IP tower fix (>3 km)
+        if (prev && !prev.isManual && prev.accuracy > 0 && prev.accuracy <= 1500 && acc > 3000) {
+          return prev;
+        }
+        return {
+          lat: latitude,
+          lng: longitude,
+          accuracy: acc,
+          heading: Number.isFinite(heading) ? heading : null,
+          updatedAt: Date.now()
+        };
       });
       setLocationStatus('live');
 
@@ -138,22 +182,52 @@ export default function App() {
       }
     };
 
-    // Immediate quick fix + continuous live watch
+    // Fresh high-accuracy GPS fix + continuous watch
     navigator.geolocation.getCurrentPosition(onPos, onErr, {
       enableHighAccuracy: true,
-      maximumAge: 10000,
-      timeout: 6000
+      maximumAge: 0,
+      timeout: 10000
     });
 
     watchIdRef.current = navigator.geolocation.watchPosition(onPos, onErr, {
       enableHighAccuracy: true,
-      maximumAge: 5000,
-      timeout: 8000
+      maximumAge: 0,
+      timeout: 12000
     });
   }, []);
 
-  // Automatically start live location when user opens or signs into the website
+  // On mount: restore pinned custom location if saved, else start automatic GPS watch
   useEffect(() => {
+    try {
+      const savedManual = localStorage.getItem(MANUAL_LOC_KEY);
+      if (savedManual) {
+        const parsed = JSON.parse(savedManual);
+        if (Number.isFinite(parsed?.lat) && Number.isFinite(parsed?.lng)) {
+          const nearest = findNearestStop(parsed.lat, parsed.lng);
+          setManualLocationActive(true);
+          setManualLocationLabel(parsed.label || '');
+          setLocationStatus('live');
+          setUserLocation({
+            lat: parsed.lat,
+            lng: parsed.lng,
+            accuracy: 25,
+            heading: null,
+            updatedAt: Date.now(),
+            isManual: true
+          });
+          setNearestMor(nearest);
+          if (parsed.stopId) {
+            setFromId(parsed.stopId);
+          } else if (nearest?.stop && nearest.distanceKm <= 25) {
+            setFromId(nearest.stop.id);
+          }
+          return undefined;
+        }
+      }
+    } catch {
+      // ignore storage issues
+    }
+
     startLocationWatch();
     return () => {
       if (watchIdRef.current !== null && navigator.geolocation) {
@@ -209,8 +283,12 @@ export default function App() {
         matchedStop = findNearestStop(targetLat, targetLng)?.stop || null;
         label = matchedStop ? (lang === 'bn' ? matchedStop.nameBn : matchedStop.nameEn) : text;
       } else {
-        const localTop = searchStops(text, 1)[0] || null;
         const norm = normalizeQuery(text);
+        const landmarkHit = LANDMARK_COORDS.find((lm) =>
+          lm.keys.some((k) => norm.includes(k))
+        );
+
+        const localTop = searchStops(text, 1)[0] || null;
         const topText = localTop
           ? normalizeQuery(`${localTop.nameEn} ${localTop.nameBn} ${(localTop.aliases || []).join(' ')}`)
           : '';
@@ -218,40 +296,72 @@ export default function App() {
           localTop &&
           (topText.includes(norm) || norm.split(' ').some((tok) => tok.length >= 3 && topText.includes(tok)));
 
-        if (isStrongLocal) {
+        if (landmarkHit) {
+          targetLat = landmarkHit.lat;
+          targetLng = landmarkHit.lng;
+          label = lang === 'bn' ? landmarkHit.nameBn : landmarkHit.nameEn;
+          matchedStop = STOPS.find((s) => s.id === landmarkHit.stopId) || null;
+        } else if (isStrongLocal) {
           matchedStop = localTop;
           targetLat = localTop.lat;
           targetLng = localTop.lng;
           label = lang === 'bn' ? localTop.nameBn : localTop.nameEn;
         } else {
-          // Fallback to West Bengal-wide OpenStreetMap geocoding
+          // Try backend /api/geocode first, then direct OpenStreetMap Nominatim for GitHub Pages / static builds
           setCustomLocationMsg(
             lang === 'bn' ? `"${text}" পশ্চিমবঙ্গে খোঁজা হচ্ছে...` : `Searching "${text}" across West Bengal...`
           );
+          let resolved = false;
           try {
             const resp = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`);
-            const data = await resp.json();
-            if (resp.ok && data?.place) {
-              targetLat = data.place.lat;
-              targetLng = data.place.lng;
-              label = data.place.name || text;
-              if (data.place.stopId) {
-                matchedStop = STOPS.find((s) => s.id === data.place.stopId) || null;
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data?.place) {
+                targetLat = data.place.lat;
+                targetLng = data.place.lng;
+                label = data.place.name || text;
+                if (data.place.stopId) {
+                  matchedStop = STOPS.find((s) => s.id === data.place.stopId) || null;
+                }
+                resolved = true;
               }
-            } else {
-              setCustomLocationMsg(
-                data?.error ||
-                  (lang === 'bn'
-                    ? `"${text}" পশ্চিমবঙ্গে পাওয়া যায়নি।`
-                    : `Could not find "${text}" in West Bengal.`)
-              );
-              return false;
             }
           } catch {
+            // Static host (GitHub Pages) falls through to direct Nominatim below
+          }
+
+          if (!resolved) {
+            try {
+              const params = new URLSearchParams({
+                q: `${text}, West Bengal, India`,
+                format: 'jsonv2',
+                limit: '3',
+                countrycodes: 'in',
+                viewbox: '85.80,27.35,89.90,21.40',
+                bounded: '1'
+              });
+              const nomResp = await fetch(
+                `https://nominatim.openstreetmap.org/search?${params.toString()}`,
+                { headers: { Accept: 'application/json' } }
+              );
+              const rows = nomResp.ok ? await nomResp.json() : [];
+              const hit = Array.isArray(rows) ? rows[0] : null;
+              if (hit) {
+                targetLat = Number(hit.lat);
+                targetLng = Number(hit.lon);
+                label = hit.display_name?.split(',').slice(0, 2).join(', ') || text;
+                resolved = true;
+              }
+            } catch {
+              // Offline fallback message below
+            }
+          }
+
+          if (!resolved) {
             setCustomLocationMsg(
               lang === 'bn'
-                ? 'অফলাইনে অজানা জায়গার নাম খোঁজা যাচ্ছে না—নিকটবর্তী মোড় বেছে নিন।'
-                : 'Offline: cannot geocode new place names — pick a curated stop or enter "lat, lng".'
+                ? `"${text}" পাওয়া যায়নি—নিকটবর্তী মোড় (যেমন Sector V, Ultadanga, Banipur) বা lat, lng লিখুন।`
+                : `Could not find "${text}" — try a nearby landmark (e.g. Manipal, Sector V, Ultadanga) or "lat, lng".`
             );
             return false;
           }
@@ -293,6 +403,20 @@ export default function App() {
         if (localRoute) setMapRouteId(localRoute.id);
       }
 
+      try {
+        localStorage.setItem(
+          MANUAL_LOC_KEY,
+          JSON.stringify({
+            lat: targetLat,
+            lng: targetLng,
+            label,
+            stopId: stopToSelect?.id || null
+          })
+        );
+      } catch {
+        // ignore storage quota
+      }
+
       setCustomLocationMsg(
         lang === 'bn'
           ? `লোকেশন আপডেট হয়েছে: ${label}`
@@ -305,6 +429,11 @@ export default function App() {
   );
 
   const resetToAutoGps = useCallback(() => {
+    try {
+      localStorage.removeItem(MANUAL_LOC_KEY);
+    } catch {
+      // ignore
+    }
     setManualLocationActive(false);
     setManualLocationLabel('');
     setCustomLocationMsg('');
