@@ -390,14 +390,6 @@ export function MorRideTab({
           )}
         </div>
 
-        <div className="hint-box" style={{ fontSize: '0.78rem' }}>
-          <strong>Traccar Client (Android Background GPS):</strong>{' '}
-          {lang === 'bn'
-            ? 'স্ক্রিন বন্ধ থাকলেও ট্র্যাকিং চালু রাখতে Traccar Client অ্যাপে সার্ভার URL দিন:'
-            : 'For background tracking with screen off, point Traccar Client (OsmAnd) to:'}{' '}
-          <code>{`/api/traccar?routeId=${selectedRoute.id}&direction=${direction}&crowd=${crowd}`}</code>
-        </div>
-
         {statusMsg && (
           <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0f172a' }}>{statusMsg}</div>
         )}
@@ -415,8 +407,8 @@ export function MorRideTab({
         {activeRides.length === 0 ? (
           <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
             {lang === 'bn'
-              ? 'এখন কোনো লাইভ রাইড নেই। উপরের "সিমুলেটর চালু করুন" বা নিজের চেক-ইন শুরু করুন।'
-              : 'No active rides right now. Click "Start Live Replay" above or check into a bus yourself.'}
+              ? 'এখন কোনো লাইভ রাইড নেই। উপরের "প্রিভিউ চালু করুন" বা নিজের চেক-ইন শুরু করুন।'
+              : 'No active rides right now. Click "Start Bus Preview" above or check into a bus yourself.'}
           </div>
         ) : (
           <div className="stack">
