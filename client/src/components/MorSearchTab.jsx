@@ -740,6 +740,45 @@ export function MorSearchTab({
     <div className="stack">
       {/* 1. Primary Origin / Destination Search Card (Top) */}
       <form className="card stack" onSubmit={handleCommitFromTo}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            padding: '10px 12px',
+            borderRadius: 12,
+            background: 'var(--brand-soft)',
+            border: '1px solid var(--brand-border)',
+            flexWrap: 'wrap'
+          }}
+        >
+          <div>
+            <div style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--navy)' }}>
+              {lang === 'bn'
+                ? 'কলকাতা ও পশ্চিমবঙ্গ বাস রুট খুঁজুন'
+                : 'Find Kolkata & West Bengal Buses'}
+            </div>
+            <div style={{ fontSize: '0.76rem', color: 'var(--muted)', marginTop: 2 }}>
+              {lang === 'bn'
+                ? 'রুট, ভাড়া, কাছের মোড় এবং লাইভ বাস ট্র্যাকিং'
+                : 'Direct routes, 1-change hops, stage fares & live surroundings'}
+            </div>
+          </div>
+          <img
+            src="/mor-bus-minimal.jpg"
+            alt={lang === 'bn' ? 'মিনিমাল কলকাতা বাস' : 'Minimal Kolkata bus illustration'}
+            style={{
+              width: 112,
+              height: 62,
+              objectFit: 'cover',
+              borderRadius: 10,
+              border: '1px solid var(--brand-border)',
+              flexShrink: 0
+            }}
+          />
+        </div>
+
         <div className="search-row">
           <StopInput
             label={lang === 'bn' ? 'কোথা থেকে উঠবেন (Mor)' : 'From Mor / Landmark'}

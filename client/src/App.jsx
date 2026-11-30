@@ -501,7 +501,7 @@ export default function App() {
           <MorLogo size={42} />
           <div>
             <h1 className="brand-title">
-              Mor <span style={{ color: '#ca8a04' }}>মোড়</span>
+              Mor <span style={{ color: '#c2410c' }}>মোড়</span>
             </h1>
             <p className="brand-sub">
               {lang === 'bn'
@@ -564,7 +564,7 @@ export default function App() {
             <button
               type="button"
               className="lang-btn"
-              style={{ background: '#0f172a', color: '#fff', borderColor: '#0f172a' }}
+              style={{ background: '#c2410c', color: '#fff', borderColor: '#c2410c' }}
               onClick={() => setShowSignIn((prev) => !prev)}
             >
               {lang === 'bn' ? 'সাইন ইন' : 'Sign In'}

@@ -203,27 +203,27 @@ export function MorRideTab({
 
   return (
     <div className="stack">
-      {/* Demo Simulator Banner for Pitch */}
+      {/* Virtual Live Bus Preview Banner */}
       <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--navy)' }}>
-            {lang === 'bn' ? 'হ্যাকাথন ডেমো সিমুলেটর' : 'Hackathon Live Demo Replay'}
+            {lang === 'bn' ? 'ভার্চুয়াল লাইভ বাস প্রিভিউ' : 'Virtual Live Bus Preview'}
           </div>
           <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
             {lang === 'bn'
-              ? 'সার্ভারে চলন্ত বাস রিয়েল-টাইমে সিমুলেট করুন।'
-              : 'Simulate live moving buses over Socket.io for multi-device map replay.'}
+              ? 'আসল যাত্রী GPS না থাকলে রিয়েল-টাইমে চলন্ত বাসের প্রিভিউ দেখুন।'
+              : 'Preview moving buses in real time when no live commuter GPS is active.'}
           </div>
         </div>
         <button type="button" className="btn-primary" onClick={toggleSimulator} disabled={!connected}>
           {simulatorRunning ? <Square size={15} /> : <Play size={15} />}
           {simulatorRunning
             ? lang === 'bn'
-              ? 'সিমুলেটর বন্ধ করুন'
-              : 'Stop Simulator'
+              ? 'প্রিভিউ বন্ধ করুন'
+              : 'Stop Bus Preview'
             : lang === 'bn'
-              ? 'সিমুলেটর চালু করুন'
-              : 'Start Live Replay'}
+              ? 'প্রিভিউ চালু করুন'
+              : 'Start Bus Preview'}
         </button>
       </div>
 
@@ -431,7 +431,7 @@ export function MorRideTab({
                     </span>
                   )}
                   {ride.isSimulated && (
-                    <span className="badge badge-gap">Demo Replay</span>
+                    <span className="badge badge-gap">Virtual Preview</span>
                   )}
                 </div>
                 <div style={{ fontSize: '0.82rem', color: '#334155', fontWeight: 600 }}>

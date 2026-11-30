@@ -207,7 +207,7 @@ export function MorMapTab({
       const modeLabel = ride.isScheduledEstimate
         ? `Schedule-Estimated (Every ${ROUTES.find((r) => r.id === ride.routeId)?.frequencyMins || 12} min)`
         : ride.isSimulated
-          ? `Simulated Demo Replay • ${secsAgo}s ago`
+          ? `Virtual Bus Preview • ${secsAgo}s ago`
           : `Live Mor Ride • ${secsAgo}s ago`;
 
       const popupHtml =
@@ -462,8 +462,8 @@ export function MorMapTab({
                   onClick={() => onSimulateRoute(activeRoute.id, targetDirection)}
                 >
                   {lang === 'bn'
-                    ? `${activeRoute.number} লাইভ সিমুলেট করুন`
-                    : `Simulate ${activeRoute.number} Live`}
+                    ? `${activeRoute.number} লাইভ প্রিভিউ`
+                    : `Preview ${activeRoute.number} Live`}
                 </button>
               )}
               {onShareBus && (

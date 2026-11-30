@@ -227,7 +227,7 @@ export function LiveSurroundingsPanel({
             {!simulatorRunning && onToggleSimulator && (
               <button type="button" className="btn-primary" onClick={onToggleSimulator}>
                 <Radio size={14} />
-                {lang === 'bn' ? 'লাইভ বাস ডেমো চালু' : 'Start Live Demo Buses'}
+                {lang === 'bn' ? 'লাইভ বাস প্রিভিউ চালু' : 'Start Live Bus Preview'}
               </button>
             )}
           </div>
