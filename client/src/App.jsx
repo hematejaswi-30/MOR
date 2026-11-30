@@ -12,7 +12,14 @@ import {
   LogOut
 } from 'lucide-react';
 import { DATA_DISCLAIMER, ROUTES, STOPS } from '@shared/kolkataTransitData.js';
-import { findNearestStop, haversineKm, normalizeQuery, searchStops } from '@shared/router.js';
+import {
+  calculateBearingDeg,
+  findNearestStop,
+  getStopById,
+  haversineKm,
+  normalizeQuery,
+  searchStops
+} from '@shared/router.js';
 import { MorLogo } from './components/MorLogo.jsx';
 import { MorSearchTab } from './components/MorSearchTab.jsx';
 import { MorMapTab } from './components/MorMapTab.jsx';
@@ -73,6 +80,9 @@ export default function App() {
   const userEditedFromRef = useRef(false);
   const userEditedMapRouteRef = useRef(false);
   const lastNearbyFetchRef = useRef(null);
+  const localSimConfigsRef = useRef([]);
+  const localSimTimerRef = useRef(null);
+  const localRidesMapRef = useRef(new Map());
 
   const handleSetFromId = useCallback((nextId) => {
     userEditedFromRef.current = true;
@@ -342,7 +352,13 @@ export default function App() {
     });
     socketRef.current = socket;
 
-    socket.on('connect', () => setConnected(true));
+    socket.on('connect', () => {
+      setConnected(true);
+      if (localSimTimerRef.current) {
+        clearInterval(localSimTimerRef.current);
+        localSimTimerRef.current = null;
+      }
+    });
     socket.on('disconnect', () => setConnected(false));
     socket.on('rides:snapshot', (rides) => {
       if (Array.isArray(rides)) setActiveRides(rides);
@@ -362,6 +378,10 @@ export default function App() {
     });
 
     return () => {
+      if (localSimTimerRef.current) {
+        clearInterval(localSimTimerRef.current);
+        localSimTimerRef.current = null;
+      }
       socket.disconnect();
     };
   }, []);
@@ -460,15 +480,179 @@ export default function App() {
     };
   }, [userLocation, activeRides]);
 
+  const syncLocalRidesToState = useCallback(() => {
+    setActiveRides(Array.from(localRidesMapRef.current.values()));
+  }, []);
+
+  const stopLocalSimulator = useCallback(() => {
+    if (localSimTimerRef.current) {
+      clearInterval(localSimTimerRef.current);
+      localSimTimerRef.current = null;
+    }
+    localSimConfigsRef.current = [];
+    for (const [id, ride] of localRidesMapRef.current.entries()) {
+      if (ride.isSimulated) localRidesMapRef.current.delete(id);
+    }
+    setSimulatorRunning(false);
+    syncLocalRidesToState();
+  }, [syncLocalRidesToState]);
+
+  const startLocalSimulator = useCallback(
+    (customRouteId = null, customDirection = 'UP') => {
+      if (localSimConfigsRef.current.length === 0) {
+        const preferred = ['215A', 'DN-21', '201', 'AC-2', 'KB-16'];
+        const crowds = ['standing', 'seats', 'standing', 'seats', 'packed'];
+        const picked = [];
+        preferred.forEach((num, idx) => {
+          const match = ROUTES.find((r) => r.number === num) || ROUTES[idx];
+          if (match && !picked.some((p) => p.routeId === match.id)) {
+            picked.push({
+              rideId: `sim-${match.id}-${idx % 2 === 0 ? 'up' : 'down'}`,
+              routeId: match.id,
+              direction: idx % 2 === 0 ? 'UP' : 'DOWN',
+              crowd: crowds[idx % crowds.length],
+              step: 0,
+              progress: 0.2
+            });
+          }
+        });
+        localSimConfigsRef.current = picked;
+      }
+
+      if (customRouteId) {
+        const dir = customDirection === 'DOWN' ? 'DOWN' : 'UP';
+        const rideId = `sim-${customRouteId}-${dir.toLowerCase()}`;
+        if (!localSimConfigsRef.current.some((c) => c.rideId === rideId)) {
+          localSimConfigsRef.current.unshift({
+            rideId,
+            routeId: customRouteId,
+            direction: dir,
+            crowd: 'standing',
+            step: 0,
+            progress: 0.25
+          });
+        }
+      }
+
+      const tick = () => {
+        const STEP_KM = (36 / 3600) * 1;
+        for (const sim of localSimConfigsRef.current) {
+          const route = ROUTES.find((r) => r.id === sim.routeId);
+          if (!route || route.stopIds.length < 2) continue;
+
+          let ordered =
+            sim.direction === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
+          let fromStop = getStopById(ordered[sim.step]);
+          let toStop = getStopById(ordered[sim.step + 1]);
+          if (!fromStop || !toStop) continue;
+
+          const segKm = Math.max(
+            0.2,
+            haversineKm(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng)
+          );
+          sim.progress += STEP_KM / segKm;
+
+          if (sim.progress >= 1) {
+            sim.progress = 0;
+            sim.step += 1;
+            if (sim.step >= ordered.length - 1) {
+              sim.direction = sim.direction === 'UP' ? 'DOWN' : 'UP';
+              sim.step = 0;
+              ordered =
+                sim.direction === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
+            }
+            fromStop = getStopById(ordered[sim.step]);
+            toStop = getStopById(ordered[sim.step + 1]);
+            if (!fromStop || !toStop) continue;
+          }
+
+          const lat = fromStop.lat + (toStop.lat - fromStop.lat) * sim.progress;
+          const lng = fromStop.lng + (toStop.lng - fromStop.lng) * sim.progress;
+          const bearingDeg = Math.round(
+            calculateBearingDeg(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng)
+          );
+          const nearestStop = sim.progress < 0.5 ? fromStop : toStop;
+
+          localRidesMapRef.current.set(sim.rideId, {
+            rideId: sim.rideId,
+            routeId: route.id,
+            routeNumber: route.number,
+            direction: sim.direction,
+            lat,
+            lng,
+            bearingDeg,
+            nearestStopId: nearestStop.id,
+            nearestStopNameEn: nearestStop.nameEn,
+            nearestStopNameBn: nearestStop.nameBn,
+            crowd: sim.crowd,
+            confirmations: 1,
+            isSimulated: true,
+            updatedAt: Date.now()
+          });
+        }
+        syncLocalRidesToState();
+      };
+
+      tick();
+      setSimulatorRunning(true);
+      if (!localSimTimerRef.current) {
+        localSimTimerRef.current = setInterval(tick, 1000);
+      }
+    },
+    [syncLocalRidesToState]
+  );
+
+  const handleLocalRideUpsert = useCallback(
+    (payload) => {
+      if (!payload?.rideId) return;
+      const route = ROUTES.find((r) => r.id === payload.routeId) || ROUTES[0];
+      const nearestStop = getStopById(payload.nearestStopId);
+      localRidesMapRef.current.set(payload.rideId, {
+        rideId: payload.rideId,
+        routeId: route.id,
+        routeNumber: route.number,
+        direction: payload.direction || 'UP',
+        lat: payload.lat,
+        lng: payload.lng,
+        bearingDeg: payload.bearingDeg ?? 0,
+        nearestStopId: nearestStop?.id || payload.nearestStopId || '',
+        nearestStopNameEn: nearestStop?.nameEn || '',
+        nearestStopNameBn: nearestStop?.nameBn || '',
+        crowd: payload.crowd || 'standing',
+        confirmations: 1,
+        isSimulated: false,
+        updatedAt: Date.now()
+      });
+      syncLocalRidesToState();
+    },
+    [syncLocalRidesToState]
+  );
+
+  const handleLocalRideRemove = useCallback(
+    (rideId) => {
+      if (rideId && localRidesMapRef.current.has(rideId)) {
+        localRidesMapRef.current.delete(rideId);
+        syncLocalRidesToState();
+      }
+    },
+    [syncLocalRidesToState]
+  );
+
   const handleToggleSimulator = () => {
     if (socketRef.current && connected) {
       socketRef.current.emit('demo:toggle', { enabled: !simulatorRunning });
+    } else if (simulatorRunning) {
+      stopLocalSimulator();
+    } else {
+      startLocalSimulator();
     }
   };
 
   const handleSimulateRoute = (routeId, direction = 'UP') => {
     if (socketRef.current && connected) {
       socketRef.current.emit('demo:route', { routeId, direction });
+    } else {
+      startLocalSimulator(routeId, direction);
     }
   };
 
@@ -749,6 +933,9 @@ export default function App() {
               connected={connected}
               activeRides={activeRides}
               simulatorRunning={simulatorRunning}
+              onToggleSimulator={handleToggleSimulator}
+              onLocalRideUpsert={handleLocalRideUpsert}
+              onLocalRideRemove={handleLocalRideRemove}
               userLocation={userLocation}
               nearestMor={nearestMor}
               locationStatus={locationStatus}

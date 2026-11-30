@@ -454,7 +454,7 @@ export function MorMapTab({
             </div>
 
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {routeLiveRides.length === 0 && connected && onSimulateRoute && (
+              {routeLiveRides.length === 0 && onSimulateRoute && (
                 <button
                   type="button"
                   className="btn-primary"

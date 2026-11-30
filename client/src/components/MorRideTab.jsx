@@ -18,6 +18,9 @@ export function MorRideTab({
   connected,
   activeRides,
   simulatorRunning,
+  onToggleSimulator,
+  onLocalRideUpsert,
+  onLocalRideRemove,
   userLocation,
   nearestMor,
   locationStatus,
@@ -68,7 +71,7 @@ export function MorRideTab({
 
   // Stream automatic live GPS updates from App's watchPosition while checked in
   useEffect(() => {
-    if (!myRideId || !socket || !connected || !userLocation) return;
+    if (!myRideId || !userLocation) return;
 
     const now = Date.now();
     if (now - lastPingMsRef.current < 2500) return;
@@ -80,22 +83,24 @@ export function MorRideTab({
         : stopId;
     if (nextStopId !== stopId) setStopId(nextStopId);
 
-    socket.emit(
-      'ride:ping',
-      {
-        rideId: myRideId,
-        routeId: selectedRoute.id,
-        direction,
-        lat: userLocation.lat,
-        lng: userLocation.lng,
-        nearestStopId: nextStopId,
-        crowd
-      },
-      (ack) => {
+    const payload = {
+      rideId: myRideId,
+      routeId: selectedRoute.id,
+      direction,
+      lat: userLocation.lat,
+      lng: userLocation.lng,
+      nearestStopId: nextStopId,
+      crowd
+    };
+
+    if (socket && connected) {
+      socket.emit('ride:ping', payload, (ack) => {
         if (ack?.error) setStatusMsg(ack.error);
-      }
-    );
-  }, [userLocation, nearestMor, myRideId, socket, connected, selectedRoute.id, direction, crowd]);
+      });
+    } else {
+      onLocalRideUpsert?.(payload);
+    }
+  }, [userLocation, nearestMor, myRideId, socket, connected, selectedRoute.id, direction, crowd, stopId, onLocalRideUpsert]);
 
   const handleCheckIn = () => {
     if (!consent) {
@@ -103,14 +108,6 @@ export function MorRideTab({
         lang === 'bn'
           ? 'চেক-ইন করার আগে সম্মতি বক্সে টিক দিন।'
           : 'Please tick explicit DPDP consent before sharing an anonymous ride ping.'
-      );
-      return;
-    }
-    if (!socket || !connected) {
-      setStatusMsg(
-        lang === 'bn'
-          ? 'সার্ভার সংযুক্ত নেই। অফলাইন মোডে মোড় সার্চ ও ভাড়া কাজ করছে।'
-          : 'Backend socket disconnected. Start the Express server for live multi-device Mor Ride.'
       );
       return;
     }
@@ -123,19 +120,20 @@ export function MorRideTab({
         session?.riderId ||
         `rider-${Math.random().toString(36).slice(2, 8)}`;
       lastPingMsRef.current = Date.now();
-      socket.emit(
-        'ride:checkin',
-        {
-          rideId,
-          routeId: selectedRoute.id,
-          direction,
-          lat,
-          lng,
-          nearestStopId: nearestStopId || fallbackStop?.id,
-          crowd,
-          consent: true
-        },
-        (ack) => {
+
+      const payload = {
+        rideId,
+        routeId: selectedRoute.id,
+        direction,
+        lat,
+        lng,
+        nearestStopId: nearestStopId || fallbackStop?.id,
+        crowd,
+        consent: true
+      };
+
+      if (socket && connected) {
+        socket.emit('ride:checkin', payload, (ack) => {
           if (ack?.error) {
             setStatusMsg(ack.error);
           } else {
@@ -146,8 +144,16 @@ export function MorRideTab({
                 : `Checked in live on ${selectedRoute.number}! Live GPS auto-streams while this tab stays open.`
             );
           }
-        }
-      );
+        });
+      } else {
+        onLocalRideUpsert?.(payload);
+        setMyRideId(rideId);
+        setStatusMsg(
+          lang === 'bn'
+            ? `${selectedRoute.number} বাসে আপনার লাইভ চেক-ইন চালু হয়েছে (ব্রাউজার লাইভ মোড)।`
+            : `Checked in live on ${selectedRoute.number}! Updating your live map & seat status.`
+        );
+      }
     };
 
     if (userLocation && nearestMor?.distanceKm <= 55) {
@@ -165,30 +171,36 @@ export function MorRideTab({
   const handleUpdateStopOrCrowd = (nextStopId, nextCrowd) => {
     setStopId(nextStopId);
     setCrowd(nextCrowd);
-    if (!myRideId || !socket || !connected) return;
+    if (!myRideId) return;
     const stop = getStopById(nextStopId);
     if (!stop) return;
 
-    socket.emit(
-      'ride:ping',
-      {
-        rideId: myRideId,
-        routeId: selectedRoute.id,
-        direction,
-        lat: stop.lat,
-        lng: stop.lng,
-        nearestStopId: stop.id,
-        crowd: nextCrowd
-      },
-      (ack) => {
+    const payload = {
+      rideId: myRideId,
+      routeId: selectedRoute.id,
+      direction,
+      lat: stop.lat,
+      lng: stop.lng,
+      nearestStopId: stop.id,
+      crowd: nextCrowd
+    };
+
+    if (socket && connected) {
+      socket.emit('ride:ping', payload, (ack) => {
         if (ack?.error) setStatusMsg(ack.error);
-      }
-    );
+      });
+    } else {
+      onLocalRideUpsert?.(payload);
+    }
   };
 
   const handleCheckout = () => {
-    if (socket && myRideId) {
-      socket.emit('ride:checkout', { rideId: myRideId });
+    if (myRideId) {
+      if (socket && connected) {
+        socket.emit('ride:checkout', { rideId: myRideId });
+      } else {
+        onLocalRideRemove?.(myRideId);
+      }
     }
     setMyRideId(null);
     setStatusMsg(
@@ -197,8 +209,11 @@ export function MorRideTab({
   };
 
   const toggleSimulator = () => {
-    if (!socket || !connected) return;
-    socket.emit('demo:toggle', { enabled: !simulatorRunning });
+    if (onToggleSimulator) {
+      onToggleSimulator();
+    } else if (socket && connected) {
+      socket.emit('demo:toggle', { enabled: !simulatorRunning });
+    }
   };
 
   return (
@@ -215,7 +230,7 @@ export function MorRideTab({
               : 'Preview moving buses in real time when no live commuter GPS is active.'}
           </div>
         </div>
-        <button type="button" className="btn-primary" onClick={toggleSimulator} disabled={!connected}>
+        <button type="button" className="btn-primary" onClick={toggleSimulator}>
           {simulatorRunning ? <Square size={15} /> : <Play size={15} />}
           {simulatorRunning
             ? lang === 'bn'
