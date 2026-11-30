@@ -565,11 +565,7 @@ export function MorSearchTab({
               </React.Fragment>
             ))}
 
-            {!firstLeg.route.yatriSathiCovered ? (
-              <span className="badge badge-gap">
-                {lang === 'bn' ? 'Yatri Sathi-তে অসম্পূর্ণ' : 'Not on Yatri Sathi'}
-              </span>
-            ) : (
+            {firstLeg.route.yatriSathiCovered && (
               <span className="badge badge-ys">
                 {lang === 'bn' ? 'Yatri Sathi সহায়ক' : 'Also on Yatri Sathi'}
               </span>
