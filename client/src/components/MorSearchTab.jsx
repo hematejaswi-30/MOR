@@ -766,7 +766,7 @@ export function MorSearchTab({
             </div>
           </div>
           <img
-            src="/mor-bus-minimal.jpg"
+            src={`${import.meta.env.BASE_URL}mor-bus-minimal.jpg`}
             alt={lang === 'bn' ? 'মিনিমাল কলকাতা বাস' : 'Minimal Kolkata bus illustration'}
             style={{
               width: 112,
