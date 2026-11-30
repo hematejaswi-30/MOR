@@ -1,23 +1,101 @@
-import React, { useState } from 'react';
-import { Radio, Play, Square, ShieldCheck, Navigation, Users } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Radio, Play, Square, ShieldCheck, Navigation, Users, Compass } from 'lucide-react';
 import { ROUTES } from '@shared/kolkataTransitData.js';
 import { getStopById } from '@shared/router.js';
+import { RouteSelect } from './RouteSelect.jsx';
+
+function formatAgo(updatedAt, lang) {
+  const secs = Math.max(0, Math.round((Date.now() - updatedAt) / 1000));
+  if (secs < 10) return lang === 'bn' ? 'এইমাত্র' : 'just now';
+  if (secs < 60) return lang === 'bn' ? `${secs} সে. আগে` : `${secs}s ago`;
+  const mins = Math.round(secs / 60);
+  return lang === 'bn' ? `${mins} মি. আগে` : `${mins}m ago`;
+}
 
 export function MorRideTab({
   lang,
   socket,
   connected,
   activeRides,
-  simulatorRunning
+  simulatorRunning,
+  userLocation,
+  nearestMor,
+  locationStatus,
+  onRequestLocation,
+  session,
+  preselectedRouteId,
+  preselectedDirection
 }) {
-  const [routeId, setRouteId] = useState(ROUTES[0].id);
+  const [routeId, setRouteId] = useState(preselectedRouteId || ROUTES[0].id);
+  const [direction, setDirection] = useState(preselectedDirection || 'UP');
   const [stopId, setStopId] = useState(ROUTES[0].stopIds[0]);
   const [crowd, setCrowd] = useState('standing');
   const [consent, setConsent] = useState(false);
   const [myRideId, setMyRideId] = useState(null);
   const [statusMsg, setStatusMsg] = useState('');
 
+  useEffect(() => {
+    if (!myRideId && preselectedRouteId) {
+      const target = ROUTES.find((r) => r.id === preselectedRouteId);
+      if (target) {
+        setRouteId(target.id);
+        setStopId(target.stopIds[0]);
+      }
+    }
+    if (!myRideId && preselectedDirection) {
+      setDirection(preselectedDirection === 'DOWN' ? 'DOWN' : 'UP');
+    }
+  }, [myRideId, preselectedRouteId, preselectedDirection]);
+
+  const lastPingMsRef = useRef(0);
+
   const selectedRoute = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
+  const upTerminal = getStopById(selectedRoute.stopIds[selectedRoute.stopIds.length - 1]);
+  const downTerminal = getStopById(selectedRoute.stopIds[0]);
+  const gpsStreaming = Boolean(myRideId && locationStatus === 'live' && userLocation);
+
+  // Pre-fill nearest mor before check-in if it lies on the selected route
+  useEffect(() => {
+    if (
+      !myRideId &&
+      nearestMor?.stop &&
+      nearestMor.distanceKm <= 55 &&
+      selectedRoute.stopIds.includes(nearestMor.stop.id)
+    ) {
+      setStopId(nearestMor.stop.id);
+    }
+  }, [myRideId, nearestMor, selectedRoute.stopIds]);
+
+  // Stream automatic live GPS updates from App's watchPosition while checked in
+  useEffect(() => {
+    if (!myRideId || !socket || !connected || !userLocation) return;
+
+    const now = Date.now();
+    if (now - lastPingMsRef.current < 2500) return;
+    lastPingMsRef.current = now;
+
+    const nextStopId =
+      nearestMor?.stop && selectedRoute.stopIds.includes(nearestMor.stop.id)
+        ? nearestMor.stop.id
+        : stopId;
+    if (nextStopId !== stopId) setStopId(nextStopId);
+
+    socket.emit(
+      'ride:ping',
+      {
+        rideId: myRideId,
+        routeId: selectedRoute.id,
+        direction,
+        lat: userLocation.lat,
+        lng: userLocation.lng,
+        nearestStopId: nextStopId,
+        crowd
+      },
+      (ack) => {
+        if (ack?.error) setStatusMsg(ack.error);
+      }
+    );
+  }, [userLocation, nearestMor, myRideId, socket, connected, selectedRoute.id, direction, crowd]);
 
   const handleCheckIn = () => {
     if (!consent) {
@@ -39,17 +117,21 @@ export function MorRideTab({
 
     const fallbackStop = getStopById(stopId) || getStopById(selectedRoute.stopIds[0]);
 
-    const sendCheckIn = (lat, lng) => {
-      const rideId = myRideId || `rider-${Math.random().toString(36).slice(2, 8)}`;
+    const sendCheckIn = (lat, lng, nearestStopId) => {
+      const rideId =
+        myRideId ||
+        session?.riderId ||
+        `rider-${Math.random().toString(36).slice(2, 8)}`;
+      lastPingMsRef.current = Date.now();
       socket.emit(
         'ride:checkin',
         {
           rideId,
           routeId: selectedRoute.id,
-          direction: 'UP',
+          direction,
           lat,
           lng,
-          nearestStopId: fallbackStop?.id,
+          nearestStopId: nearestStopId || fallbackStop?.id,
           crowd,
           consent: true
         },
@@ -60,22 +142,23 @@ export function MorRideTab({
             setMyRideId(rideId);
             setStatusMsg(
               lang === 'bn'
-                ? `${selectedRoute.number} বাসে আপনার লাইভ চেক-ইন চালু হয়েছে!`
-                : `Checked in live on ${selectedRoute.number}! Other tabs/devices see it now.`
+                ? `${selectedRoute.number} বাসে আপনার লাইভ চেক-ইন চালু হয়েছে! ট্যাব খোলা থাকলে GPS অটো আপডেট হবে।`
+                : `Checked in live on ${selectedRoute.number}! Live GPS auto-streams while this tab stays open.`
             );
           }
         }
       );
     };
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => sendCheckIn(pos.coords.latitude, pos.coords.longitude),
-        () => sendCheckIn(fallbackStop.lat, fallbackStop.lng),
-        { timeout: 3000 }
-      );
+    if (userLocation && nearestMor?.distanceKm <= 55) {
+      const matchedStopId =
+        nearestMor?.stop && selectedRoute.stopIds.includes(nearestMor.stop.id)
+          ? nearestMor.stop.id
+          : fallbackStop?.id;
+      sendCheckIn(userLocation.lat, userLocation.lng, matchedStopId);
     } else {
-      sendCheckIn(fallbackStop.lat, fallbackStop.lng);
+      onRequestLocation?.();
+      sendCheckIn(fallbackStop.lat, fallbackStop.lng, fallbackStop?.id);
     }
   };
 
@@ -91,7 +174,7 @@ export function MorRideTab({
       {
         rideId: myRideId,
         routeId: selectedRoute.id,
-        direction: 'UP',
+        direction,
         lat: stop.lat,
         lng: stop.lng,
         nearestStopId: stop.id,
@@ -121,18 +204,18 @@ export function MorRideTab({
   return (
     <div className="stack">
       {/* Demo Simulator Banner for Pitch */}
-      <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fefce8' }}>
+      <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#713f12' }}>
+          <div style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--navy)' }}>
             {lang === 'bn' ? 'হ্যাকাথন ডেমো সিমুলেটর' : 'Hackathon Live Demo Replay'}
           </div>
-          <div style={{ fontSize: '0.8rem', color: '#854d0e' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
             {lang === 'bn'
-              ? 'সার্ভারে ৩টি চলন্ত বাস (215A, M-14, KB-16) রিয়েল-টাইমে সিমুলেট করুন।'
-              : 'Simulate 3 moving Kolkata buses (215A, M-14, KB-16) over Socket.io for live map replay.'}
+              ? 'সার্ভারে চলন্ত বাস রিয়েল-টাইমে সিমুলেট করুন।'
+              : 'Simulate live moving buses over Socket.io for multi-device map replay.'}
           </div>
         </div>
-        <button type="button" className="btn-dark" onClick={toggleSimulator} disabled={!connected}>
+        <button type="button" className="btn-primary" onClick={toggleSimulator} disabled={!connected}>
           {simulatorRunning ? <Square size={15} /> : <Play size={15} />}
           {simulatorRunning
             ? lang === 'bn'
@@ -160,22 +243,16 @@ export function MorRideTab({
         <div className="grid-2">
           <div>
             <label className="field-label">{lang === 'bn' ? 'আপনি কোন বাসে আছেন?' : 'Which bus are you riding?'}</label>
-            <select
-              className="select-input"
+            <RouteSelect
               value={routeId}
               disabled={Boolean(myRideId)}
-              onChange={(e) => {
-                const next = ROUTES.find((r) => r.id === e.target.value);
-                setRouteId(e.target.value);
+              lang={lang}
+              onChange={(nextId) => {
+                const next = ROUTES.find((r) => r.id === nextId);
+                setRouteId(nextId);
                 if (next) setStopId(next.stopIds[0]);
               }}
-            >
-              {ROUTES.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.number} — {lang === 'bn' ? r.nameBn : r.nameEn}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div>
@@ -194,6 +271,40 @@ export function MorRideTab({
                 );
               })}
             </select>
+          </div>
+        </div>
+
+        <div>
+          <label className="field-label">{lang === 'bn' ? 'কোন দিকে যাচ্ছে?' : 'Bus Direction'}</label>
+          <div className="chip-row">
+            <button
+              type="button"
+              className="btn-ghost"
+              disabled={Boolean(myRideId)}
+              style={{
+                borderColor: direction === 'UP' ? '#0f172a' : undefined,
+                background: direction === 'UP' ? '#fef9c3' : undefined,
+                fontWeight: direction === 'UP' ? 800 : 600
+              }}
+              onClick={() => setDirection('UP')}
+            >
+              <Compass size={14} />
+              UP → {lang === 'bn' ? upTerminal?.nameBn : upTerminal?.nameEn}
+            </button>
+            <button
+              type="button"
+              className="btn-ghost"
+              disabled={Boolean(myRideId)}
+              style={{
+                borderColor: direction === 'DOWN' ? '#0f172a' : undefined,
+                background: direction === 'DOWN' ? '#fef9c3' : undefined,
+                fontWeight: direction === 'DOWN' ? 800 : 600
+              }}
+              onClick={() => setDirection('DOWN')}
+            >
+              <Compass size={14} />
+              DOWN → {lang === 'bn' ? downTerminal?.nameBn : downTerminal?.nameEn}
+            </button>
           </div>
         </div>
 
@@ -238,18 +349,38 @@ export function MorRideTab({
           </span>
         </label>
 
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           {!myRideId ? (
             <button type="button" className="btn-primary" onClick={handleCheckIn}>
               <Navigation size={16} />
               {lang === 'bn' ? 'Mor Ride শুরু করুন' : 'Start Mor Ride Check-In'}
             </button>
           ) : (
-            <button type="button" className="btn-dark" onClick={handleCheckout}>
-              <Square size={15} />
-              {lang === 'bn' ? 'রাইড শেষ (Check Out)' : 'End Ride & Stop Sharing'}
-            </button>
+            <>
+              <button type="button" className="btn-dark" onClick={handleCheckout}>
+                <Square size={15} />
+                {lang === 'bn' ? 'রাইড শেষ (Check Out)' : 'End Ride & Stop Sharing'}
+              </button>
+              <span className="badge badge-live">
+                <span className="pulse-dot" />
+                {gpsStreaming
+                  ? lang === 'bn'
+                    ? 'লাইভ GPS স্ট্রিমিং চালু'
+                    : 'Live GPS watchPosition active'
+                  : lang === 'bn'
+                    ? 'ম্যানুয়াল মোড় মোড'
+                    : 'Manual stop mode'}
+              </span>
+            </>
           )}
+        </div>
+
+        <div className="hint-box" style={{ fontSize: '0.78rem' }}>
+          <strong>Traccar Client (Android Background GPS):</strong>{' '}
+          {lang === 'bn'
+            ? 'স্ক্রিন বন্ধ থাকলেও ট্র্যাকিং চালু রাখতে Traccar Client অ্যাপে সার্ভার URL দিন:'
+            : 'For background tracking with screen off, point Traccar Client (OsmAnd) to:'}{' '}
+          <code>{`/api/traccar?routeId=${selectedRoute.id}&direction=${direction}&crowd=${crowd}`}</code>
         </div>
 
         {statusMsg && (
@@ -290,7 +421,15 @@ export function MorRideTab({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span className="badge badge-bus">{ride.routeNumber}</span>
+                  <span className="badge" style={{ background: '#e2e8f0', color: '#0f172a' }}>
+                    {ride.direction}
+                  </span>
                   <span className={`badge badge-${ride.crowd}`}>{ride.crowd}</span>
+                  {ride.confirmations > 1 && (
+                    <span className="badge badge-live">
+                      {ride.confirmations} {lang === 'bn' ? 'যাত্রী নিশ্চিত' : 'riders'}
+                    </span>
+                  )}
                   {ride.isSimulated && (
                     <span className="badge badge-gap">Demo Replay</span>
                   )}
@@ -300,7 +439,10 @@ export function MorRideTab({
                     ? lang === 'bn'
                       ? `কাছে: ${ride.nearestStopNameBn}`
                       : `Near ${ride.nearestStopNameEn}`
-                    : `${ride.lat.toFixed(4)}, ${ride.lng.toFixed(4)}`}
+                    : `${ride.lat.toFixed(4)}, ${ride.lng.toFixed(4)}`}{' '}
+                  <span style={{ color: '#64748b', fontWeight: 500 }}>
+                    • {formatAgo(ride.updatedAt, lang)}
+                  </span>
                 </div>
               </div>
             ))}

@@ -10,6 +10,9 @@
     "client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
     "start": "node server/index.js",
+    "export:gtfs": "node scripts/export-gtfs.js",
+    "import:wb": "node scripts/import-wb-network.js",
+    "harvest:osm": "node scripts/harvest-osm-tiles.js",
     "test": "node --test shared/router.test.js server/antiSpoof.test.js"
   },
   "dependencies": {

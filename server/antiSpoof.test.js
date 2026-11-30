@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateRidePing, isWithinKolkataBounds } from './antiSpoof.js';
 
-test('isWithinKolkataBounds accepts Kolkata coordinates and rejects distant ones', () => {
+test('isWithinKolkataBounds accepts Kolkata and all West Bengal coordinates and rejects distant ones', () => {
   assert.equal(isWithinKolkataBounds(22.5726, 88.3639), true);
-  assert.equal(isWithinKolkataBounds(28.6139, 77.209), false);
+  assert.equal(isWithinKolkataBounds(22.838, 88.6495), true); // Banipur (Habra)
+  assert.equal(isWithinKolkataBounds(26.7271, 88.3953), true); // Siliguri (North Bengal)
+  assert.equal(isWithinKolkataBounds(23.5204, 87.3119), true); // Durgapur
+  assert.equal(isWithinKolkataBounds(28.6139, 77.209), false); // Delhi
 });
 
 test('validateRidePing accepts normal bus movement and blocks teleport spoofing', () => {

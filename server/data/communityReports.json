@@ -1,0 +1,41 @@
+[
+  {
+    "id": "rep-seed-215a-fare",
+    "type": "fare",
+    "routeId": "r-215a",
+    "routeNumber": "215A",
+    "fromStopId": "ultadanga",
+    "toStopId": "howrah",
+    "reportedFareInr": 15,
+    "hintText": "Conductors charge ₹15 from Hudco More to Howrah Station (₹10 minimum up to Khanna/Sealdah).",
+    "confirmations": 14,
+    "createdAt": 1795932107435,
+    "updatedAt": 1796014907435
+  },
+  {
+    "id": "rep-seed-kb16-hint",
+    "type": "boarding",
+    "routeId": "r-kb16",
+    "routeNumber": "KB-16",
+    "fromStopId": "sector_v",
+    "toStopId": "gariahat",
+    "reportedFareInr": null,
+    "hintText": "উইপ্রো মোড় সিগন্যালের ঠিক পরে ডানদিকে দাঁড়ান, সন্ধ্যায় বাস দ্রুত ভরে যায়।",
+    "confirmations": 9,
+    "createdAt": 1795946507435,
+    "updatedAt": 1796011307435
+  },
+  {
+    "id": "rep-seed-45-fare",
+    "type": "fare",
+    "routeId": "r-45",
+    "routeNumber": "45",
+    "fromStopId": "airport",
+    "toStopId": "gariahat",
+    "reportedFareInr": 20,
+    "hintText": "Airport Gate 1 থেকে গড়িয়াহাট ২০ টাকা প্রচলিত ভাড়া।",
+    "confirmations": 6,
+    "createdAt": 1795964507435,
+    "updatedAt": 1796007707435
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "Mor (মোড়) — Kolkata Bus Guide",
+  "short_name": "Mor মোড়",
+  "description": "Bengali-first Kolkata bus route, fare, boarding point & crowd-verified live tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0f172a"
+}

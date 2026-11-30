@@ -1,12 +1,25 @@
 export const VALID_CROWD_LEVELS = ['seats', 'standing', 'packed'];
 
-// Bounding box covering Greater Kolkata Metropolitan Area
-const KOLKATA_BOUNDS = {
-  minLat: 22.35,
-  maxLat: 22.85,
-  minLng: 88.15,
-  maxLng: 88.65
+// Bounding box covering all of West Bengal (Kolkata, North/South 24 Pgs, Howrah, Hooghly, Siliguri, Durgapur, etc.)
+const WEST_BENGAL_BOUNDS = {
+  minLat: 21.40,
+  maxLat: 27.35,
+  minLng: 85.80,
+  maxLng: 89.90
 };
+
+export function isWithinWestBengalBounds(lat, lng) {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= WEST_BENGAL_BOUNDS.minLat &&
+    lat <= WEST_BENGAL_BOUNDS.maxLat &&
+    lng >= WEST_BENGAL_BOUNDS.minLng &&
+    lng <= WEST_BENGAL_BOUNDS.maxLng
+  );
+}
+
+export const isWithinKolkataBounds = isWithinWestBengalBounds;
 
 /**
  * Haversine distance in kilometers between two coordinates.
@@ -22,25 +35,11 @@ export function distanceKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function isWithinKolkataBounds(lat, lng) {
-  return (
-    Number.isFinite(lat) &&
-    Number.isFinite(lng) &&
-    lat >= KOLKATA_BOUNDS.minLat &&
-    lat <= KOLKATA_BOUNDS.maxLat &&
-    lng >= KOLKATA_BOUNDS.minLng &&
-    lng <= KOLKATA_BOUNDS.maxLng
-  );
-}
-
-/**
- * Validate an incoming Mor Ride ping against Kolkata bounds and impossible GPS jumps.
- */
 export function validateRidePing({ previousPing, lat, lng, timestampMs }) {
-  if (!isWithinKolkataBounds(lat, lng)) {
+  if (!isWithinWestBengalBounds(lat, lng)) {
     return {
       ok: false,
-      reason: 'Coordinates outside Greater Kolkata service area.'
+      reason: 'Coordinates outside West Bengal service area.'
     };
   }
 
