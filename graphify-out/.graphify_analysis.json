@@ -1,0 +1,422 @@
+{
+  "communities": {
+    "0": [
+      "ref_node_assert",
+      "ref_node_http",
+      "ref_node_test",
+      "server_index",
+      "server_index_activerides",
+      "server_index_activesimconfigs",
+      "server_index_app",
+      "server_index_broadcastrides",
+      "server_index_clientdist",
+      "server_index_default_sim_configs",
+      "server_index_dirname",
+      "server_index_filename",
+      "server_index_findroute",
+      "server_index_handletraccarping",
+      "server_index_httpserver",
+      "server_index_io",
+      "server_index_serializerides",
+      "server_index_startdemosimulator",
+      "server_index_stopdemosimulator",
+      "server_index_upsertride",
+      "server_nearbyservice",
+      "server_nearbyservice_fetchosmnearby",
+      "server_nearbyservice_geocodecache",
+      "server_nearbyservice_geocodewestbengalplace",
+      "server_nearbyservice_getnearbytransit",
+      "server_nearbyservice_osmgridcache",
+      "shared_kolkatatransitdata",
+      "shared_kolkatatransitdata_data_disclaimer",
+      "shared_kolkatatransitdata_routes",
+      "shared_kolkatatransitdata_stops",
+      "shared_kolkatatransitdata_zones",
+      "shared_router",
+      "shared_router_calculatebearingdeg",
+      "shared_router_calculatefare",
+      "shared_router_editdistance",
+      "shared_router_estimatebusetatostop",
+      "shared_router_estimatescheduledbuspositions",
+      "shared_router_estimatesegmentkm",
+      "shared_router_findjourneys",
+      "shared_router_findneareststop",
+      "shared_router_getroutesforstop",
+      "shared_router_getslicebetween",
+      "shared_router_getstopbyid",
+      "shared_router_getstopsinzone",
+      "shared_router_getupcomingbusesforstop",
+      "shared_router_getzonesummary",
+      "shared_router_hascoords",
+      "shared_router_haversinekm",
+      "shared_router_normalizequery",
+      "shared_router_parsehhmmtomins",
+      "shared_router_parsevoicequery",
+      "shared_router_routesbystopid",
+      "shared_router_search_index",
+      "shared_router_searchstops",
+      "shared_router_stopmap",
+      "shared_router_test",
+      "shared_wbtransitcatalog"
+    ],
+    "1": [
+      "client_vite_config",
+      "client_vite_config_dirname",
+      "client_vite_config_filename",
+      "ref_node_fs",
+      "ref_node_path",
+      "ref_node_url",
+      "ref_vitejs_plugin_react",
+      "scripts_export_gtfs",
+      "scripts_export_gtfs_csvcell",
+      "scripts_export_gtfs_dirname",
+      "scripts_export_gtfs_fareattributes",
+      "scripts_export_gtfs_farerules",
+      "scripts_export_gtfs_filename",
+      "scripts_export_gtfs_formatgtfstime",
+      "scripts_export_gtfs_frequencies",
+      "scripts_export_gtfs_outdir",
+      "scripts_export_gtfs_stoptimes",
+      "scripts_export_gtfs_translations",
+      "scripts_export_gtfs_trips",
+      "scripts_export_gtfs_validrouteidset",
+      "scripts_export_gtfs_validstopidset",
+      "scripts_export_gtfs_validstops",
+      "scripts_export_gtfs_writecsv",
+      "scripts_harvest_osm_tiles",
+      "scripts_harvest_osm_tiles_buildtiles",
+      "scripts_harvest_osm_tiles_dirname",
+      "scripts_harvest_osm_tiles_fetchtile",
+      "scripts_harvest_osm_tiles_filename",
+      "scripts_harvest_osm_tiles_main",
+      "scripts_harvest_osm_tiles_out_file",
+      "scripts_harvest_osm_tiles_region"
+    ],
+    "2": [
+      "client_src_app",
+      "client_src_app_app",
+      "client_src_app_landmark_coords",
+      "client_src_components_livesurroundingspanel",
+      "client_src_components_livesurroundingspanel_bearingtocompass",
+      "client_src_components_livesurroundingspanel_compass_points",
+      "client_src_components_livesurroundingspanel_formatclock",
+      "client_src_components_livesurroundingspanel_getdestinationterminal",
+      "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "client_src_components_livesurroundingspanel_routebyid",
+      "client_src_components_morfaretab",
+      "client_src_components_morfaretab_morfaretab",
+      "client_src_components_morlogo",
+      "client_src_components_morlogo_morlogo",
+      "client_src_components_mormaptab",
+      "client_src_components_mormaptab_createbusicon",
+      "client_src_components_mormaptab_mormaptab",
+      "client_src_components_morridetab",
+      "client_src_components_morridetab_formatago",
+      "client_src_components_morridetab_morridetab",
+      "client_src_components_routeselect",
+      "client_src_components_routeselect_routeselect",
+      "client_src_index",
+      "client_src_main",
+      "ref_leaflet",
+      "ref_lucide_react",
+      "ref_react",
+      "ref_react_dom",
+      "ref_shared_kolkatatransitdata_js",
+      "ref_shared_router_js"
+    ],
+    "3": [
+      "package",
+      "package_dependencies",
+      "package_dependencies_cors",
+      "package_dependencies_express",
+      "package_dependencies_socket_io",
+      "package_description",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_client",
+      "package_scripts_dev",
+      "package_scripts_export_gtfs",
+      "package_scripts_harvest_osm",
+      "package_scripts_import_wb",
+      "package_scripts_server",
+      "package_scripts_start",
+      "package_scripts_test",
+      "package_type",
+      "package_version",
+      "ref_cors",
+      "ref_express",
+      "ref_socket_io"
+    ],
+    "4": [
+      "client_package",
+      "client_package_dependencies",
+      "client_package_dependencies_leaflet",
+      "client_package_dependencies_lucide_react",
+      "client_package_dependencies_react",
+      "client_package_dependencies_react_dom",
+      "client_package_dependencies_socket_io_client",
+      "client_package_devdependencies",
+      "client_package_devdependencies_vite",
+      "client_package_devdependencies_vitejs_plugin_react",
+      "client_package_name",
+      "client_package_private",
+      "client_package_scripts",
+      "client_package_scripts_build",
+      "client_package_scripts_dev",
+      "client_package_scripts_preview",
+      "client_package_type",
+      "client_package_version",
+      "ref_socket_io_client",
+      "ref_vite"
+    ],
+    "5": [
+      "scripts_import_wb_network",
+      "scripts_import_wb_network_classifyzone",
+      "scripts_import_wb_network_computetileid",
+      "scripts_import_wb_network_dirname",
+      "scripts_import_wb_network_filename",
+      "scripts_import_wb_network_loadrawbusdata",
+      "scripts_import_wb_network_local_cache_candidates",
+      "scripts_import_wb_network_main",
+      "scripts_import_wb_network_mapoperatortype",
+      "scripts_import_wb_network_norm",
+      "scripts_import_wb_network_out_file",
+      "scripts_import_wb_network_root",
+      "scripts_import_wb_network_slugify",
+      "shared_curatedtransitdata",
+      "shared_curatedtransitdata_curated_routes",
+      "shared_curatedtransitdata_curated_stops",
+      "shared_curatedtransitdata_data_disclaimer",
+      "shared_curatedtransitdata_rationale_5"
+    ],
+    "6": [
+      "base64",
+      "basemodel",
+      "fastapi",
+      "get",
+      "io",
+      "os",
+      "post",
+      "pydantic",
+      "scripts_indic_asr_service",
+      "scripts_indic_asr_service_get_model",
+      "scripts_indic_asr_service_health",
+      "scripts_indic_asr_service_rationale_1",
+      "scripts_indic_asr_service_transcribe",
+      "scripts_indic_asr_service_transcriberequest",
+      "torch",
+      "torchaudio",
+      "transformers"
+    ],
+    "7": [
+      "client_src_components_morsearchtab",
+      "client_src_components_morsearchtab_morsearchtab",
+      "client_src_components_morsearchtab_popular_pairs",
+      "client_src_components_morsearchtab_stopinput",
+      "client_src_components_morsearchtab_voice_examples",
+      "client_src_utils_audio",
+      "client_src_utils_audio_blobto16kmonowavbase64",
+      "client_src_utils_audio_buildjourneyspeechtext",
+      "client_src_utils_audio_encodemonowav",
+      "client_src_utils_audio_isttssupported",
+      "client_src_utils_audio_speaktext",
+      "client_src_utils_audio_stopspeaking"
+    ],
+    "8": [
+      "server_communitystore",
+      "server_communitystore_addcommunityreport",
+      "server_communitystore_confirmcommunityreport",
+      "server_communitystore_dirname",
+      "server_communitystore_ensurestore",
+      "server_communitystore_filename",
+      "server_communitystore_listcommunityreports",
+      "server_communitystore_savereports",
+      "server_communitystore_seed_reports",
+      "server_communitystore_store_path",
+      "server_index_broadcastcommunity"
+    ],
+    "9": [
+      "server_antispoof",
+      "server_antispoof_distancekm",
+      "server_antispoof_iswithinkolkatabounds",
+      "server_antispoof_iswithinwestbengalbounds",
+      "server_antispoof_test",
+      "server_antispoof_valid_crowd_levels",
+      "server_antispoof_validaterideping",
+      "server_antispoof_west_bengal_bounds"
+    ],
+    "10": [
+      "ref_node_child_process",
+      "scripts_dev",
+      "scripts_dev_client",
+      "scripts_dev_server",
+      "scripts_dev_shutdown"
+    ],
+    "11": [
+      "client_public_sw",
+      "client_public_sw_app_shell"
+    ]
+  },
+  "cohesion": {
+    "0": 0.08709273182957393,
+    "1": 0.07741935483870968,
+    "2": 0.167816091954023,
+    "3": 0.08695652173913043,
+    "4": 0.1,
+    "5": 0.16339869281045752,
+    "6": 0.1323529411764706,
+    "7": 0.3787878787878788,
+    "8": 0.2909090909090909,
+    "9": 0.39285714285714285,
+    "10": 0.4,
+    "11": 1.0
+  },
+  "gods": [
+    {
+      "id": "shared_router_getstopbyid",
+      "label": "getStopById()",
+      "degree": 11
+    },
+    {
+      "id": "shared_router_haversinekm",
+      "label": "haversineKm()",
+      "degree": 11
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 10
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 10
+    },
+    {
+      "id": "server_index_upsertride",
+      "label": "upsertRide()",
+      "degree": 10
+    },
+    {
+      "id": "client_src_components_morsearchtab_morsearchtab",
+      "label": "MorSearchTab()",
+      "degree": 9
+    },
+    {
+      "id": "client_src_app_app",
+      "label": "App()",
+      "degree": 8
+    },
+    {
+      "id": "shared_router_searchstops",
+      "label": "searchStops()",
+      "degree": 8
+    },
+    {
+      "id": "shared_router_estimatesegmentkm",
+      "label": "estimateSegmentKm()",
+      "degree": 8
+    },
+    {
+      "id": "shared_router_estimatescheduledbuspositions",
+      "label": "estimateScheduledBusPositions()",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "addCommunityReport()",
+      "target": "getStopById()",
+      "source_files": [
+        "server/communityStore.js",
+        "shared/router.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "serializeRides()",
+      "target": "haversineKm()",
+      "source_files": [
+        "server/index.js",
+        "shared/router.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "upsertRide()",
+      "target": "calculateBearingDeg()",
+      "source_files": [
+        "server/index.js",
+        "shared/router.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "upsertRide()",
+      "target": "findNearestStop()",
+      "source_files": [
+        "server/index.js",
+        "shared/router.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "upsertRide()",
+      "target": "getStopById()",
+      "source_files": [
+        "server/index.js",
+        "shared/router.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `@vitejs/plugin-react` connect `Community 1` to `Community 4`?",
+      "why": "High betweenness centrality (0.166) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `name`, `version`, `private` to the rest of the system?",
+      "why": "81 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 0` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08709273182957393 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `vite` connect `Community 4` to `Community 1`?",
+      "why": "High betweenness centrality (0.166) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07741935483870968 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `react` connect `Community 2` to `Community 4`, `Community 7`?",
+      "why": "High betweenness centrality (0.119) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 3` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

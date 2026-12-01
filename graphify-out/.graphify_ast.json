@@ -1,0 +1,6573 @@
+{
+  "nodes": [
+    {
+      "id": "client_package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_private",
+      "label": "private",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_scripts_dev",
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_scripts_preview",
+      "label": "preview",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies_leaflet",
+      "label": "leaflet",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_leaflet",
+      "label": "leaflet",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies_lucide_react",
+      "label": "lucide-react",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies_react",
+      "label": "react",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies_react_dom",
+      "label": "react-dom",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react_dom",
+      "label": "react-dom",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_dependencies_socket_io_client",
+      "label": "socket.io-client",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_socket_io_client",
+      "label": "socket.io-client",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_devdependencies_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_package_devdependencies_vite",
+      "label": "vite",
+      "file_type": "code",
+      "source_file": "client/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vite",
+      "label": "vite",
+      "file_type": "concept",
+      "source_file": "client/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_public_sw",
+      "label": "sw.js",
+      "file_type": "code",
+      "source_file": "client/public/sw.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_public_sw_app_shell",
+      "label": "APP_SHELL",
+      "file_type": "code",
+      "source_file": "client/public/sw.js",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_app",
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_app_landmark_coords",
+      "label": "LANDMARK_COORDS",
+      "file_type": "code",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_app_app",
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L70",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel",
+      "label": "LiveSurroundingsPanel.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_routebyid",
+      "label": "routeById",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_compass_points",
+      "label": "COMPASS_POINTS",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_bearingtocompass",
+      "label": "bearingToCompass()",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L31",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_getdestinationterminal",
+      "label": "getDestinationTerminal()",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_formatclock",
+      "label": "formatClock()",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L47",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "label": "LiveSurroundingsPanel()",
+      "file_type": "code",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morfaretab",
+      "label": "MorFareTab.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morfaretab_morfaretab",
+      "label": "MorFareTab()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morlogo",
+      "label": "MorLogo.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/MorLogo.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morlogo_morlogo",
+      "label": "MorLogo()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorLogo.jsx",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_mormaptab",
+      "label": "MorMapTab.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_mormaptab_createbusicon",
+      "label": "createBusIcon()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_mormaptab_mormaptab",
+      "label": "MorMapTab()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L33",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morridetab",
+      "label": "MorRideTab.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morridetab_formatago",
+      "label": "formatAgo()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morridetab_morridetab",
+      "label": "MorRideTab()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L15",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morsearchtab",
+      "label": "MorSearchTab.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morsearchtab_popular_pairs",
+      "label": "POPULAR_PAIRS",
+      "file_type": "code",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morsearchtab_voice_examples",
+      "label": "VOICE_EXAMPLES",
+      "file_type": "code",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morsearchtab_stopinput",
+      "label": "StopInput()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_morsearchtab_morsearchtab",
+      "label": "MorSearchTab()",
+      "file_type": "code",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L127",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_routeselect",
+      "label": "RouteSelect.jsx",
+      "file_type": "code",
+      "source_file": "client/src/components/RouteSelect.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_components_routeselect_routeselect",
+      "label": "RouteSelect()",
+      "file_type": "code",
+      "source_file": "client/src/components/RouteSelect.jsx",
+      "source_location": "L4",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_main",
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio",
+      "label": "audio.js",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_isttssupported",
+      "label": "isTtsSupported()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_stopspeaking",
+      "label": "stopSpeaking()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_buildjourneyspeechtext",
+      "label": "buildJourneySpeechText()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_speaktext",
+      "label": "speakText()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L69",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_encodemonowav",
+      "label": "encodeMonoWav()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L99",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_src_utils_audio_blobto16kmonowavbase64",
+      "label": "blobTo16kMonoWavBase64()",
+      "file_type": "code",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L137",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "client_vite_config",
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "client/vite.config.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_vite_config_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "client/vite.config.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "client_vite_config_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "client/vite.config.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_private",
+      "label": "private",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_description",
+      "label": "description",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev",
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_server",
+      "label": "server",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_client",
+      "label": "client",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_start",
+      "label": "start",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_export_gtfs",
+      "label": "export:gtfs",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_import_wb",
+      "label": "import:wb",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_harvest_osm",
+      "label": "harvest:osm",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_test",
+      "label": "test",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_cors",
+      "label": "cors",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_cors",
+      "label": "cors",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_express",
+      "label": "express",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_express",
+      "label": "express",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_socket_io",
+      "label": "socket.io",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_socket_io",
+      "label": "socket.io",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_dev",
+      "label": "dev.js",
+      "file_type": "code",
+      "source_file": "scripts/dev.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_dev_server",
+      "label": "server",
+      "file_type": "code",
+      "source_file": "scripts/dev.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_dev_client",
+      "label": "client",
+      "file_type": "code",
+      "source_file": "scripts/dev.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_dev_shutdown",
+      "label": "shutdown()",
+      "file_type": "code",
+      "source_file": "scripts/dev.js",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs",
+      "label": "export-gtfs.js",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_outdir",
+      "label": "outDir",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_csvcell",
+      "label": "csvCell()",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_writecsv",
+      "label": "writeCsv()",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_formatgtfstime",
+      "label": "formatGtfsTime()",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L33",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_validstops",
+      "label": "validStops",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_validstopidset",
+      "label": "validStopIdSet",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_trips",
+      "label": "trips",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L106",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_stoptimes",
+      "label": "stopTimes",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L107",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_frequencies",
+      "label": "frequencies",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L108",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_fareattributes",
+      "label": "fareAttributes",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L152",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_farerules",
+      "label": "fareRules",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L153",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_validrouteidset",
+      "label": "validRouteIdSet",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L176",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_export_gtfs_translations",
+      "label": "translations",
+      "file_type": "code",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L179",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles",
+      "label": "harvest-osm-tiles.js",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_out_file",
+      "label": "OUT_FILE",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_region",
+      "label": "REGION",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_buildtiles",
+      "label": "buildTiles()",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_fetchtile",
+      "label": "fetchTile()",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_harvest_osm_tiles_main",
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network",
+      "label": "import-wb-network.js",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_root",
+      "label": "ROOT",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_out_file",
+      "label": "OUT_FILE",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_local_cache_candidates",
+      "label": "LOCAL_CACHE_CANDIDATES",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_norm",
+      "label": "norm()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_slugify",
+      "label": "slugify()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_classifyzone",
+      "label": "classifyZone()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_computetileid",
+      "label": "computeTileId()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L64",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_mapoperatortype",
+      "label": "mapOperatorType()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L72",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_loadrawbusdata",
+      "label": "loadRawBusData()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L81",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_import_wb_network_main",
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L92",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service",
+      "label": "indic_asr_service.py",
+      "file_type": "code",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service_get_model",
+      "label": "get_model()",
+      "file_type": "code",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service_transcriberequest",
+      "label": "TranscribeRequest",
+      "file_type": "code",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L41",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "basemodel",
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "get",
+      "label": "get",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service_health",
+      "label": "health()",
+      "file_type": "code",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "post",
+      "label": "post",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service_transcribe",
+      "label": "transcribe()",
+      "file_type": "code",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_indic_asr_service_rationale_1",
+      "label": "Optional AI4Bharat IndicConformerASR microservice for Mor (মোড়). Accepts 16…",
+      "file_type": "rationale",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof",
+      "label": "antiSpoof.js",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_valid_crowd_levels",
+      "label": "VALID_CROWD_LEVELS",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_west_bengal_bounds",
+      "label": "WEST_BENGAL_BOUNDS",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_iswithinwestbengalbounds",
+      "label": "isWithinWestBengalBounds()",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_iswithinkolkatabounds",
+      "label": "isWithinKolkataBounds",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_distancekm",
+      "label": "distanceKm()",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_validaterideping",
+      "label": "validateRidePing()",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_antispoof_test",
+      "label": "antiSpoof.test.js",
+      "file_type": "code",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore",
+      "label": "communityStore.js",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_store_path",
+      "label": "STORE_PATH",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_seed_reports",
+      "label": "SEED_REPORTS",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_ensurestore",
+      "label": "ensureStore()",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_listcommunityreports",
+      "label": "listCommunityReports()",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L60",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_savereports",
+      "label": "saveReports()",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L72",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_addcommunityreport",
+      "label": "addCommunityReport()",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_communitystore_confirmcommunityreport",
+      "label": "confirmCommunityReport()",
+      "file_type": "code",
+      "source_file": "server/communityStore.js",
+      "source_location": "L126",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index",
+      "label": "index.js",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_app",
+      "label": "app",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_httpserver",
+      "label": "httpServer",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_io",
+      "label": "io",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_activerides",
+      "label": "activeRides",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_serializerides",
+      "label": "serializeRides()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_broadcastrides",
+      "label": "broadcastRides()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_broadcastcommunity",
+      "label": "broadcastCommunity()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L88",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_findroute",
+      "label": "findRoute()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L92",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_upsertride",
+      "label": "upsertRide()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L96",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_handletraccarping",
+      "label": "handleTraccarPing()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L210",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_default_sim_configs",
+      "label": "DEFAULT_SIM_CONFIGS",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L348",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_activesimconfigs",
+      "label": "activeSimConfigs",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L357",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_startdemosimulator",
+      "label": "startDemoSimulator()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L359",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_stopdemosimulator",
+      "label": "stopDemoSimulator()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L438",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_index_clientdist",
+      "label": "clientDist",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L498",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice",
+      "label": "nearbyService.js",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice_osmgridcache",
+      "label": "osmGridCache",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice_geocodecache",
+      "label": "geocodeCache",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice_geocodewestbengalplace",
+      "label": "geocodeWestBengalPlace()",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice_fetchosmnearby",
+      "label": "fetchOsmNearby()",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L94",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "server_nearbyservice_getnearbytransit",
+      "label": "getNearbyTransit()",
+      "file_type": "code",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L185",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_curatedtransitdata",
+      "label": "curatedTransitData.js",
+      "file_type": "code",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_curatedtransitdata_data_disclaimer",
+      "label": "DATA_DISCLAIMER",
+      "file_type": "code",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_curatedtransitdata_curated_stops",
+      "label": "CURATED_STOPS",
+      "file_type": "code",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_curatedtransitdata_curated_routes",
+      "label": "CURATED_ROUTES",
+      "file_type": "code",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L341",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_curatedtransitdata_rationale_5",
+      "label": "NOTE: Coordinates, stage counts, and typical ground fares are curated starter",
+      "file_type": "rationale",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_kolkatatransitdata",
+      "label": "kolkataTransitData.js",
+      "file_type": "code",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_kolkatatransitdata_data_disclaimer",
+      "label": "DATA_DISCLAIMER",
+      "file_type": "code",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_kolkatatransitdata_stops",
+      "label": "STOPS",
+      "file_type": "code",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_kolkatatransitdata_routes",
+      "label": "ROUTES",
+      "file_type": "code",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_kolkatatransitdata_zones",
+      "label": "ZONES",
+      "file_type": "code",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router",
+      "label": "router.js",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_stopmap",
+      "label": "stopMap",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_routesbystopid",
+      "label": "routesByStopId",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_normalizequery",
+      "label": "normalizeQuery()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_search_index",
+      "label": "SEARCH_INDEX",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getstopbyid",
+      "label": "getStopById()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getzonesummary",
+      "label": "getZoneSummary()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L39",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getstopsinzone",
+      "label": "getStopsInZone()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getroutesforstop",
+      "label": "getRoutesForStop()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_haversinekm",
+      "label": "haversineKm()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L55",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_calculatebearingdeg",
+      "label": "calculateBearingDeg()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L66",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_editdistance",
+      "label": "editDistance()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_findneareststop",
+      "label": "findNearestStop()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L93",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_searchstops",
+      "label": "searchStops()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_parsevoicequery",
+      "label": "parseVoiceQuery()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L182",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_calculatefare",
+      "label": "calculateFare()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L228",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_hascoords",
+      "label": "hasCoords()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L279",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_estimatesegmentkm",
+      "label": "estimateSegmentKm()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L283",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getslicebetween",
+      "label": "getSliceBetween()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L308",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_estimatebusetatostop",
+      "label": "estimateBusEtaToStop()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L341",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_estimatescheduledbuspositions",
+      "label": "estimateScheduledBusPositions()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L391",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_parsehhmmtomins",
+      "label": "parseHhMmToMins()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L466",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_getupcomingbusesforstop",
+      "label": "getUpcomingBusesForStop()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L476",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_findjourneys",
+      "label": "findJourneys()",
+      "file_type": "code",
+      "source_file": "shared/router.js",
+      "source_location": "L580",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_router_test",
+      "label": "router.test.js",
+      "file_type": "code",
+      "source_file": "shared/router.test.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "client_package",
+      "target": "client_package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_private",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_scripts",
+      "target": "client_package_scripts_dev",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_scripts",
+      "target": "client_package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_scripts",
+      "target": "client_package_scripts_preview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_dependencies",
+      "target": "client_package_dependencies_leaflet",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_leaflet",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_dependencies",
+      "target": "client_package_dependencies_lucide_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_lucide_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_dependencies",
+      "target": "client_package_dependencies_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_dependencies",
+      "target": "client_package_dependencies_react_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_react_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_dependencies",
+      "target": "client_package_dependencies_socket_io_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_socket_io_client",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "client_package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_devdependencies",
+      "target": "client_package_devdependencies_vitejs_plugin_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_vitejs_plugin_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package_devdependencies",
+      "target": "client_package_devdependencies_vite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_package",
+      "target": "ref_vite",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "client/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "client_public_sw",
+      "target": "client_public_sw_app_shell",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/public/sw.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "ref_socket_io_client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morlogo",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morlogo_morlogo",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morsearchtab",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morsearchtab_morsearchtab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_mormaptab",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_mormaptab_mormaptab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morfaretab",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morfaretab_morfaretab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morridetab",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_morridetab_morridetab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_livesurroundingspanel",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_app_landmark_coords",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app",
+      "target": "client_src_app_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/App.jsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_routebyid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_compass_points",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_bearingtocompass",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_getdestinationterminal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_formatclock",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_getdestinationterminal",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_bearingtocompass",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L245",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "target": "client_src_components_livesurroundingspanel_formatclock",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/LiveSurroundingsPanel.jsx",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "client_src_components_routeselect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab",
+      "target": "client_src_components_morfaretab_morfaretab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morlogo",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorLogo.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morlogo",
+      "target": "client_src_components_morlogo_morlogo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorLogo.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "ref_leaflet",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "client_src_components_routeselect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "client_src_components_mormaptab_createbusicon",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab",
+      "target": "client_src_components_mormaptab_mormaptab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab_mormaptab",
+      "target": "client_src_components_mormaptab_createbusicon",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "client_src_components_routeselect",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "client_src_components_morridetab_formatago",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab",
+      "target": "client_src_components_morridetab_morridetab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab_morridetab",
+      "target": "client_src_components_morridetab_formatago",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L451",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "ref_shared_router_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio_blobto16kmonowavbase64",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio_buildjourneyspeechtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio_isttssupported",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio_speaktext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_utils_audio_stopspeaking",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_components_morsearchtab_popular_pairs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_components_morsearchtab_voice_examples",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_components_morsearchtab_stopinput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab",
+      "target": "client_src_components_morsearchtab_morsearchtab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_components_morsearchtab_stopinput",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L779",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_routeselect",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/RouteSelect.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_routeselect",
+      "target": "ref_shared_kolkatatransitdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/RouteSelect.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_routeselect",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/RouteSelect.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "ref_leaflet",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "client_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "client_src_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_isttssupported",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_stopspeaking",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_buildjourneyspeechtext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_speaktext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_encodemonowav",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio",
+      "target": "client_src_utils_audio_blobto16kmonowavbase64",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio_stopspeaking",
+      "target": "client_src_utils_audio_isttssupported",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio_speaktext",
+      "target": "client_src_utils_audio_isttssupported",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_utils_audio_blobto16kmonowavbase64",
+      "target": "client_src_utils_audio_encodemonowav",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/utils/audio.js",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "ref_vite",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "ref_vitejs_plugin_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "client_vite_config_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_vite_config",
+      "target": "client_vite_config_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "client/vite.config.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_private",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_description",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_server",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_start",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_export_gtfs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_import_wb",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_harvest_osm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_test",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_cors",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_cors",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_express",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_express",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_socket_io",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_socket_io",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_dev",
+      "target": "ref_node_child_process",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/dev.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_dev",
+      "target": "scripts_dev_server",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/dev.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_dev",
+      "target": "scripts_dev_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/dev.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_dev",
+      "target": "scripts_dev_shutdown",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/dev.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_dev",
+      "target": "scripts_dev_shutdown",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "scripts/dev.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "shared_kolkatatransitdata_stops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "shared_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "shared_router_calculatefare",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_outdir",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_csvcell",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_writecsv",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_formatgtfstime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_validstops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_validstopidset",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_trips",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_stoptimes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_frequencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_fareattributes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_farerules",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_validrouteidset",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_translations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs_writecsv",
+      "target": "scripts_export_gtfs_csvcell",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_export_gtfs",
+      "target": "scripts_export_gtfs_formatgtfstime",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/export-gtfs.js",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_out_file",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_region",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_buildtiles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_fetchtile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles",
+      "target": "scripts_harvest_osm_tiles_main",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles_main",
+      "target": "scripts_harvest_osm_tiles_buildtiles",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_harvest_osm_tiles_main",
+      "target": "scripts_harvest_osm_tiles_fetchtile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/harvest-osm-tiles.js",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "shared_curatedtransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "shared_curatedtransitdata_curated_stops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "shared_curatedtransitdata_curated_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_out_file",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_local_cache_candidates",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_norm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_slugify",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_classifyzone",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_computetileid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_mapoperatortype",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_loadrawbusdata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network",
+      "target": "scripts_import_wb_network_main",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_loadrawbusdata",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_computetileid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_classifyzone",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_norm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_slugify",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_import_wb_network_main",
+      "target": "scripts_import_wb_network_mapoperatortype",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/import-wb-network.js",
+      "source_location": "L313",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "base64",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "io",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "os",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "pydantic",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "torch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "torchaudio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "transformers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "scripts_indic_asr_service_get_model",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "scripts_indic_asr_service_transcriberequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_transcriberequest",
+      "target": "basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_health",
+      "target": "get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "scripts_indic_asr_service_health",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_transcribe",
+      "target": "post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service",
+      "target": "scripts_indic_asr_service_transcribe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_transcribe",
+      "target": "scripts_indic_asr_service_transcriberequest",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_transcribe",
+      "target": "scripts_indic_asr_service_get_model",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_indic_asr_service_rationale_1",
+      "target": "scripts_indic_asr_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/indic_asr_service.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_valid_crowd_levels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_west_bengal_bounds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_iswithinwestbengalbounds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_iswithinkolkatabounds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_distancekm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof",
+      "target": "server_antispoof_validaterideping",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_validaterideping",
+      "target": "server_antispoof_iswithinwestbengalbounds",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_validaterideping",
+      "target": "server_antispoof_distancekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.js",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_test",
+      "target": "ref_node_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_test",
+      "target": "ref_node_assert",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_test",
+      "target": "server_antispoof",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_test",
+      "target": "server_antispoof_validaterideping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_antispoof_test",
+      "target": "server_antispoof_iswithinkolkatabounds",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/antiSpoof.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "shared_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "shared_router_getstopbyid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_store_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_seed_reports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_ensurestore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_listcommunityreports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_savereports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_addcommunityreport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore",
+      "target": "server_communitystore_confirmcommunityreport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_listcommunityreports",
+      "target": "server_communitystore_ensurestore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_savereports",
+      "target": "server_communitystore_ensurestore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_addcommunityreport",
+      "target": "server_communitystore_listcommunityreports",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_addcommunityreport",
+      "target": "server_communitystore_savereports",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_confirmcommunityreport",
+      "target": "server_communitystore_listcommunityreports",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_confirmcommunityreport",
+      "target": "server_communitystore_savereports",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_node_http",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_express",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_cors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "ref_socket_io",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_kolkatatransitdata_data_disclaimer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_kolkatatransitdata_stops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_findjourneys",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_findneareststop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_getstopbyid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_haversinekm",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "shared_router_searchstops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_antispoof",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_antispoof_valid_crowd_levels",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_antispoof_validaterideping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_communitystore",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_communitystore_addcommunityreport",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_communitystore_confirmcommunityreport",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_communitystore_listcommunityreports",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_nearbyservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_nearbyservice_geocodewestbengalplace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_nearbyservice_getnearbytransit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_httpserver",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_io",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_activerides",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_serializerides",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_broadcastrides",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_broadcastcommunity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_findroute",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_upsertride",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_handletraccarping",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L210",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_default_sim_configs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L348",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_activesimconfigs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L357",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_startdemosimulator",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_stopdemosimulator",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L438",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_clientdist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L498",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_broadcastrides",
+      "target": "server_index_serializerides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "server_index_findroute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "server_index_broadcastrides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_serializerides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_handletraccarping",
+      "target": "server_index_upsertride",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_upsertride",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L288",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_broadcastrides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L305",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_startdemosimulator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L313",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_stopdemosimulator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L315",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_findroute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L322",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_broadcastcommunity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L337",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "server_index_findroute",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L360",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "server_index_upsertride",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L416",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "server_index_broadcastrides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L429",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_stopdemosimulator",
+      "target": "server_index_broadcastrides",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L449",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_handletraccarping",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "server/index.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_kolkatatransitdata_stops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_router_haversinekm",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_router_normalizequery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "shared_router_searchstops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "server_nearbyservice_osmgridcache",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "server_nearbyservice_geocodecache",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "server_nearbyservice_geocodewestbengalplace",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "server_nearbyservice_fetchosmnearby",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice",
+      "target": "server_nearbyservice_getnearbytransit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L185",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice_getnearbytransit",
+      "target": "server_nearbyservice_fetchosmnearby",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L192",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_curatedtransitdata",
+      "target": "shared_curatedtransitdata_data_disclaimer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_curatedtransitdata",
+      "target": "shared_curatedtransitdata_curated_stops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_curatedtransitdata",
+      "target": "shared_curatedtransitdata_curated_routes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_curatedtransitdata_rationale_5",
+      "target": "shared_curatedtransitdata",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/curatedTransitData.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_kolkatatransitdata",
+      "target": "shared_wbtransitcatalog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_kolkatatransitdata",
+      "target": "shared_kolkatatransitdata_data_disclaimer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_kolkatatransitdata",
+      "target": "shared_kolkatatransitdata_stops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_kolkatatransitdata",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_kolkatatransitdata",
+      "target": "shared_kolkatatransitdata_zones",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/kolkataTransitData.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_kolkatatransitdata_stops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_kolkatatransitdata_zones",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_stopmap",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_routesbystopid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_normalizequery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_search_index",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getstopbyid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getzonesummary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getstopsinzone",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getroutesforstop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_haversinekm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_editdistance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_findneareststop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_searchstops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_parsevoicequery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_calculatefare",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L228",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_hascoords",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L279",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_estimatesegmentkm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L283",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getslicebetween",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_estimatebusetatostop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_estimatescheduledbuspositions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L391",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_parsehhmmtomins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L466",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_getupcomingbusesforstop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L476",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router",
+      "target": "shared_router_findjourneys",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L580",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_search_index",
+      "target": "shared_router_normalizequery",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "shared/router.js",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_findneareststop",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_searchstops",
+      "target": "shared_router_normalizequery",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_searchstops",
+      "target": "shared_router_editdistance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_parsevoicequery",
+      "target": "shared_router_searchstops",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatesegmentkm",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L289",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatesegmentkm",
+      "target": "shared_router_hascoords",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatesegmentkm",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L292",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getslicebetween",
+      "target": "shared_router_estimatesegmentkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L320",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getslicebetween",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L329",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatebusetatostop",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L352",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatebusetatostop",
+      "target": "shared_router_hascoords",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L353",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatebusetatostop",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L354",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatebusetatostop",
+      "target": "shared_router_estimatesegmentkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L377",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatescheduledbuspositions",
+      "target": "shared_router_estimatesegmentkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L397",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatescheduledbuspositions",
+      "target": "shared_router_hascoords",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L403",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatescheduledbuspositions",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L403",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatescheduledbuspositions",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L415",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_estimatescheduledbuspositions",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L450",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getupcomingbusesforstop",
+      "target": "shared_router_estimatebusetatostop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L495",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getupcomingbusesforstop",
+      "target": "shared_router_estimatesegmentkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L516",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getupcomingbusesforstop",
+      "target": "shared_router_parsehhmmtomins",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L520",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_getupcomingbusesforstop",
+      "target": "shared_router_estimatescheduledbuspositions",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L535",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_findjourneys",
+      "target": "shared_router_getslicebetween",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L592",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_findjourneys",
+      "target": "shared_router_calculatefare",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L595",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_findjourneys",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.js",
+      "source_location": "L607",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "ref_node_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "ref_node_assert",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_searchstops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_parsevoicequery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_findneareststop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_estimatebusetatostop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_estimatescheduledbuspositions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_getupcomingbusesforstop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_getzonesummary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_getstopsinzone",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_getroutesforstop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_calculatefare",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_router_findjourneys",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_kolkatatransitdata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "shared_router_test",
+      "target": "shared_kolkatatransitdata_routes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/router.test.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_main",
+      "target": "client_src_app_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/main.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_utils_audio_stopspeaking",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L199",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_utils_audio_buildjourneyspeechtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_utils_audio_speaktext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_utils_audio_isttssupported",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L230",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morsearchtab_morsearchtab",
+      "target": "client_src_utils_audio_blobto16kmonowavbase64",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "client/src/components/MorSearchTab.jsx",
+      "source_location": "L339",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_communitystore_addcommunityreport",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/communityStore.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_serializerides",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_broadcastcommunity",
+      "target": "server_communitystore_listcommunityreports",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "server_antispoof_validaterideping",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_upsertride",
+      "target": "shared_router_findneareststop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_handletraccarping",
+      "target": "shared_router_findneareststop",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "shared_router_getstopbyid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L388",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L392",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_index_startdemosimulator",
+      "target": "shared_router_calculatebearingdeg",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L413",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice_geocodewestbengalplace",
+      "target": "shared_router_normalizequery",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice_geocodewestbengalplace",
+      "target": "shared_router_searchstops",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "server_nearbyservice_getnearbytransit",
+      "target": "shared_router_haversinekm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/nearbyService.js",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_morlogo_morlogo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L814",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_morsearchtab_morsearchtab",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L998",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_mormaptab_mormaptab",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1016",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_morfaretab_morfaretab",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1045",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_morridetab_morridetab",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1059",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_app_app",
+      "target": "client_src_components_livesurroundingspanel_livesurroundingspanel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/App.jsx",
+      "source_location": "L1079",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morfaretab_morfaretab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/components/MorFareTab.jsx",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_mormaptab_mormaptab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/components/MorMapTab.jsx",
+      "source_location": "L434",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "client_src_components_morridetab_morridetab",
+      "target": "client_src_components_routeselect_routeselect",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "client/src/components/MorRideTab.jsx",
+      "source_location": "L261",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\wbTransitCatalog.json"
+  ],
+  "extracted_sources": [
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\package.json",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\public\\sw.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\App.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\LiveSurroundingsPanel.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\MorFareTab.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\MorLogo.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\MorMapTab.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\MorRideTab.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\MorSearchTab.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\components\\RouteSelect.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\main.jsx",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\src\\utils\\audio.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\client\\vite.config.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\package.json",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\scripts\\dev.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\scripts\\export-gtfs.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\scripts\\harvest-osm-tiles.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\scripts\\import-wb-network.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\scripts\\indic_asr_service.py",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\antiSpoof.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\antiSpoof.test.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\communityStore.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\data\\communityReports.json",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\index.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\server\\nearbyService.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\curatedTransitData.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\kolkataTransitData.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\router.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\router.test.js",
+    "C:\\Users\\Hema Tejaswi\\OneDrive\\Desktop\\Desktop\\MOR\\shared\\wbTransitCatalog.json"
+  ]
+}
