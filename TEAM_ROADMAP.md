@@ -47,12 +47,12 @@ This document captures our mentor's feedback and the core roadmap for the **Hack
 ## 4. Team Task Checklist
 
 ### Routing & Backend (`shared/`, `server/`)
-- [ ] Add `planTripsAtTime(fromStopId, toStopId, departureTime)` returning remaining bus count and stop-adjusted `lastBus` time
+- [x] Add `planTripsAtTime(fromStopId, toStopId, departureTime)` returning remaining bus count and stop-adjusted `lastBus` time
 - [ ] Add snap-to-route polyline distance & ETA helper in `shared/router.js`
 - [ ] Enforce strict GPS accuracy threshold + coordinate smoothing on live ride pings in `server/antiSpoof.js`
 
 ### Frontend & Offline (`client/`)
-- [ ] Add `"Free At / Leave At"` time selector + **Last Bus Alert** badge in `MorSearchTab.jsx`
+- [x] Add `"Free At / Leave At"` time selector + **Last Bus Alert** badge in `MorSearchTab.jsx`
 - [ ] Add offline SVG/Canvas corridor map fallback when OSM tiles fail in `MorMapTab.jsx`
 - [ ] Add IndexedDB queue for offline fare reports and ride check-ins
 

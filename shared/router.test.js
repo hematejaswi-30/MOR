@@ -8,6 +8,8 @@ import {
   estimateBusEtaToStop,
   estimateScheduledBusPositions,
   getUpcomingBusesForStop,
+  getStopSchedulePlan,
+  formatMinsToClock,
   getZoneSummary,
   getStopsInZone,
   getRoutesForStop,
@@ -190,4 +192,20 @@ test('West Bengal zone catalog indexes 2000+ small bus stands and routes by zone
 
   const durgapur = searchStops('Durgapur City Center', 1);
   assert.ok(durgapur.length >= 1);
+});
+
+test('getStopSchedulePlan computes remaining buses, stop-adjusted last bus, and late-night cutoff', () => {
+  const r215a = ROUTES.find((r) => r.id === 'r-215a');
+  const plan8pm = getStopSchedulePlan(r215a, 'ultadanga', 'UP', 20 * 60);
+  assert.equal(plan8pm.serviceEnded, false);
+  assert.ok(plan8pm.remainingBuses >= 1);
+  assert.ok(plan8pm.lastBusMins >= 20 * 60);
+  assert.equal(plan8pm.leaveByMins, plan8pm.lastBusMins - 8);
+  assert.ok(plan8pm.upcomingAtTime.length >= 1);
+  assert.match(formatMinsToClock(plan8pm.lastBusMins), /PM|AM/);
+
+  const planMidnight = getStopSchedulePlan(r215a, 'ultadanga', 'UP', 23 * 60 + 50);
+  assert.equal(planMidnight.serviceEnded, true);
+  assert.equal(planMidnight.remainingBuses, 0);
+  assert.equal(planMidnight.upcomingAtTime.length, 0);
 });

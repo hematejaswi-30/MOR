@@ -575,6 +575,89 @@ export function getUpcomingBusesForStop(
 }
 
 /**
+ * Format minutes since midnight (e.g. 20*60 + 15) into "8:15 PM".
+ */
+export function formatMinsToClock(minsFromMidnight) {
+  const total = ((Math.round(minsFromMidnight) % 1440) + 1440) % 1440;
+  const h24 = Math.floor(total / 60);
+  const m = total % 60;
+  const suffix = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+}
+
+/**
+ * Compute stop-adjusted schedule plan for a given departure time:
+ * - firstBusMins / lastBusMins passing `stopId` (terminal departure + route travel offset)
+ * - remainingBuses at or after `plannedMinsToday`
+ * - leaveByMins (practical 8-min buffer before last bus)
+ * - upcomingAtTime (next 3 departures after `plannedMinsToday`)
+ */
+export function getStopSchedulePlan(
+  route,
+  stopId,
+  direction = 'UP',
+  plannedMinsToday = null,
+  nowMs = Date.now()
+) {
+  if (!route || !stopId) return null;
+  const dir = direction === 'DOWN' ? 'DOWN' : 'UP';
+  const freqMins = Math.max(5, Number(route.frequencyMins) || 12);
+
+  const orderedIds = dir === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
+  const targetIdx = orderedIds.indexOf(stopId);
+  const kmFromStart =
+    targetIdx > 0 ? estimateSegmentKm(orderedIds.slice(0, targetIdx + 1)) : 0;
+  const minsFromTerminal =
+    targetIdx > 0 ? Math.round((kmFromStart / 21) * 60 + targetIdx * 1.2) : 0;
+
+  const firstDepMins = parseHhMmToMins(route.firstBus, 5 * 60 + 30);
+  const lastDepMins = parseHhMmToMins(route.lastBus, 22 * 60);
+
+  const firstStopMins = firstDepMins + minsFromTerminal;
+  const rawLastStopMins = Math.max(firstStopMins, lastDepMins + minsFromTerminal);
+  const lastBusMins =
+    firstStopMins + Math.floor((rawLastStopMins - firstStopMins) / freqMins) * freqMins;
+
+  let queryMins = plannedMinsToday;
+  if (!Number.isFinite(queryMins)) {
+    const d = new Date(nowMs);
+    queryMins = d.getHours() * 60 + d.getMinutes();
+  }
+
+  const effectiveStart =
+    queryMins <= firstStopMins
+      ? firstStopMins
+      : firstStopMins + Math.ceil((queryMins - firstStopMins) / freqMins) * freqMins;
+
+  const serviceEnded = effectiveStart > lastBusMins;
+  const remainingBuses = serviceEnded
+    ? 0
+    : Math.floor((lastBusMins - effectiveStart) / freqMins) + 1;
+
+  const upcomingAtTime = [];
+  if (!serviceEnded) {
+    for (let slot = 0; slot < 3; slot += 1) {
+      const m = effectiveStart + slot * freqMins;
+      if (m > lastBusMins) break;
+      upcomingAtTime.push(m);
+    }
+  }
+
+  return {
+    firstBusMins: firstStopMins,
+    lastBusMins,
+    leaveByMins: Math.max(0, lastBusMins - 8),
+    remainingBuses,
+    serviceEnded,
+    lastBusSoon: !serviceEnded && lastBusMins - queryMins <= 45,
+    nextBusMins: upcomingAtTime[0] ?? null,
+    upcomingAtTime,
+    minsFromTerminal
+  };
+}
+
+/**
  * Find direct and 1-change journeys between two Kolkata/West Bengal stops using the inverted stop index.
  */
 export function findJourneys(fromStopId, toStopId) {

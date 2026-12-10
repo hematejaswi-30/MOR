@@ -20,6 +20,8 @@ import {
   findNearestStop,
   estimateBusEtaToStop,
   getUpcomingBusesForStop,
+  getStopSchedulePlan,
+  formatMinsToClock,
   getStopById
 } from '@shared/router.js';
 import {
@@ -150,6 +152,7 @@ export function MorSearchTab({
   const [fromDraft, setFromDraft] = useState('');
   const [toDraft, setToDraft] = useState('');
   const [showVoicePanel, setShowVoicePanel] = useState(false);
+  const [plannedTime, setPlannedTime] = useState('');
   const [clockNowMs, setClockNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -201,6 +204,22 @@ export function MorSearchTab({
   }, []);
 
   const journeys = useMemo(() => findJourneys(fromId, toId), [fromId, toId]);
+
+  const plannedMinsToday = useMemo(() => {
+    if (!plannedTime || !/^\d{2}:\d{2}$/.test(plannedTime)) return null;
+    const [h, m] = plannedTime.split(':').map(Number);
+    return h * 60 + m;
+  }, [plannedTime]);
+
+  const sortedDirectJourneys = useMemo(() => {
+    if (plannedMinsToday === null) return journeys.direct;
+    return [...journeys.direct].sort((a, b) => {
+      const planA = getStopSchedulePlan(a.legs[0].route, a.legs[0].fromStop.id, a.legs[0].direction, plannedMinsToday, clockNowMs);
+      const planB = getStopSchedulePlan(b.legs[0].route, b.legs[0].fromStop.id, b.legs[0].direction, plannedMinsToday, clockNowMs);
+      if (planA?.serviceEnded !== planB?.serviceEnded) return planA?.serviceEnded ? 1 : -1;
+      return (planB?.remainingBuses || 0) - (planA?.remainingBuses || 0);
+    });
+  }, [journeys.direct, plannedMinsToday, clockNowMs]);
 
   const ridesByRoute = useMemo(() => {
     const map = new Map();
@@ -546,6 +565,14 @@ export function MorSearchTab({
       3
     );
 
+    const schedulePlan = getStopSchedulePlan(
+      firstLeg.route,
+      firstLeg.fromStop.id,
+      firstLeg.direction,
+      plannedMinsToday,
+      clockNowMs
+    );
+
     const speakKey = `${journey.type}-${idx}`;
     const isSpeaking = speakingKey === speakKey;
 
@@ -637,9 +664,74 @@ export function MorSearchTab({
             {lang === 'bn' ? 'প্রতি' : 'Every'} {firstLeg.route.frequencyMins}{' '}
             {lang === 'bn' ? 'মি.' : 'min'}
           </span>
+          {schedulePlan && (
+            <span
+              className="badge"
+              style={{
+                background: schedulePlan.serviceEnded
+                  ? '#fff1f2'
+                  : schedulePlan.lastBusSoon
+                    ? '#fff7ed'
+                    : '#f1f5f9',
+                color: schedulePlan.serviceEnded
+                  ? '#be123c'
+                  : schedulePlan.lastBusSoon
+                    ? '#c2410c'
+                    : '#334155',
+                border: schedulePlan.lastBusSoon && !schedulePlan.serviceEnded
+                  ? '1px solid #fed7aa'
+                  : '1px solid transparent'
+              }}
+            >
+              {schedulePlan.serviceEnded
+                ? lang === 'bn'
+                  ? `শেষ বাস গেছে (${formatMinsToClock(schedulePlan.lastBusMins)})`
+                  : `Last bus passed (${formatMinsToClock(schedulePlan.lastBusMins)})`
+                : lang === 'bn'
+                  ? `শেষ বাস: ${formatMinsToClock(schedulePlan.lastBusMins)} • ${schedulePlan.remainingBuses}টি বাকি`
+                  : `Last bus: ${formatMinsToClock(schedulePlan.lastBusMins)} • ${schedulePlan.remainingBuses} left`}
+            </span>
+          )}
         </div>
 
-        {upcomingBuses.length > 0 && (
+        {plannedMinsToday !== null && schedulePlan ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: '0.79rem' }}>
+            <strong style={{ color: '#0f172a' }}>
+              {lang === 'bn'
+                ? `${formatMinsToClock(plannedMinsToday)}-এর পর ${firstLeg.fromStop.nameBn}-এ বাস:`
+                : `Buses after ${formatMinsToClock(plannedMinsToday)} at ${firstLeg.fromStop.nameEn}:`}
+            </strong>
+            {schedulePlan.serviceEnded ? (
+              <span className="badge" style={{ background: '#fff1f2', color: '#be123c' }}>
+                {lang === 'bn'
+                  ? `আজ আর বাস নেই — কাল প্রথম বাস ${formatMinsToClock(schedulePlan.firstBusMins)}`
+                  : `No bus left today — tomorrow first ${formatMinsToClock(schedulePlan.firstBusMins)}`}
+              </span>
+            ) : (
+              <>
+                {schedulePlan.upcomingAtTime.map((mins, slotIdx) => (
+                  <span
+                    key={`${firstLeg.route.id}-plan-${mins}`}
+                    className="badge"
+                    style={{
+                      background: slotIdx === 0 ? '#fff7ed' : '#f1f5f9',
+                      color: slotIdx === 0 ? '#c2410c' : '#334155',
+                      border: slotIdx === 0 ? '1px solid #fed7aa' : '1px solid #e2e8f0'
+                    }}
+                  >
+                    {formatMinsToClock(mins)}
+                  </span>
+                ))}
+                <span style={{ color: '#64748b', fontSize: '0.75rem' }}>
+                  •{' '}
+                  {lang === 'bn'
+                    ? `শেষ বাস ধরতে ${formatMinsToClock(schedulePlan.leaveByMins)}-এর মধ্যে পৌঁছান`
+                    : `Reach stop by ${formatMinsToClock(schedulePlan.leaveByMins)} for last bus`}
+                </span>
+              </>
+            )}
+          </div>
+        ) : upcomingBuses.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: '0.79rem' }}>
             <strong style={{ color: '#0f172a' }}>
               {lang === 'bn'
@@ -823,6 +915,78 @@ export function MorSearchTab({
           </button>
         </div>
 
+        {/* Departure Time / Last Bus Planner Bar */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            flexWrap: 'wrap',
+            padding: '8px 10px',
+            borderRadius: 10,
+            background: '#f8fafc',
+            border: '1px solid var(--border)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Clock size={13} color="#c2410c" />
+              {lang === 'bn' ? 'কখন বেরোবেন:' : 'Leave At:'}
+            </span>
+            {[
+              { val: '', en: 'Now', bn: 'এখনই' },
+              { val: '20:00', en: '8:00 PM', bn: 'রাত ৮:০০' },
+              { val: '21:00', en: '9:00 PM', bn: 'রাত ৯:০০' },
+              { val: '22:00', en: '10:00 PM', bn: 'রাত ১০:০০' }
+            ].map((opt) => (
+              <button
+                key={opt.val || 'now'}
+                type="button"
+                className="btn-ghost"
+                style={{
+                  padding: '4px 9px',
+                  fontSize: '0.74rem',
+                  background: plannedTime === opt.val ? 'var(--brand-soft)' : undefined,
+                  borderColor: plannedTime === opt.val ? 'var(--brand-border)' : undefined,
+                  color: plannedTime === opt.val ? 'var(--navy)' : undefined
+                }}
+                onClick={() => setPlannedTime(opt.val)}
+              >
+                {lang === 'bn' ? opt.bn : opt.en}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <input
+              type="time"
+              aria-label={lang === 'bn' ? 'বেরোনোর সময় বেছে নিন' : 'Choose departure time'}
+              value={plannedTime}
+              onChange={(e) => setPlannedTime(e.target.value)}
+              style={{
+                height: 32,
+                padding: '2px 8px',
+                borderRadius: 8,
+                border: '1px solid var(--border)',
+                background: '#fff',
+                color: 'var(--text)',
+                fontSize: '0.78rem'
+              }}
+            />
+            {plannedTime && (
+              <button
+                type="button"
+                className="btn-ghost"
+                style={{ padding: '4px 8px', fontSize: '0.73rem' }}
+                onClick={() => setPlannedTime('')}
+              >
+                {lang === 'bn' ? 'রিসেট' : 'Reset'}
+              </button>
+            )}
+          </div>
+        </div>
+
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <div className="chip-row">
             <button type="button" className="btn-ghost" onClick={handleUseNearestMor}>
@@ -980,14 +1144,14 @@ export function MorSearchTab({
           </h2>
         </div>
 
-        {journeys.direct.length === 0 ? (
+        {sortedDirectJourneys.length === 0 ? (
           <div className="card" style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
             {lang === 'bn'
               ? 'এই দুটি মোড়ের মধ্যে সরাসরি রুট পাওয়া যায়নি। নিচে ১-বদল (1-change) রুট দেখুন।'
               : 'No direct bus between these stops. Check 1-change transfer options below.'}
           </div>
         ) : (
-          journeys.direct.map(renderJourneyCard)
+          sortedDirectJourneys.map(renderJourneyCard)
         )}
 
         {journeys.transfers.length > 0 && (
