@@ -13,6 +13,7 @@
     "export:gtfs": "node scripts/export-gtfs.js",
     "import:wb": "node scripts/import-wb-network.js",
     "harvest:osm": "node scripts/harvest-osm-tiles.js",
+    "benchmark": "node scripts/benchmark-paper.js",
     "test": "node --test shared/router.test.js server/antiSpoof.test.js"
   },
   "dependencies": {

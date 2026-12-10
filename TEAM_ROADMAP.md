@@ -57,6 +57,6 @@ This document captures our mentor's feedback and the core roadmap for the **Hack
 - [x] Add IndexedDB queue for offline fare reports and ride check-ins
 
 ### Field Testing & Research Paper
-- [ ] Benchmark offline route & last-bus availability at `0 kbps` vs Google Maps / Chalo
+- [x] Benchmark offline route & last-bus availability at `0 kbps` vs Google Maps / Chalo
 - [ ] Record real smartphone GNSS + map-matched ETA accuracy on 2–3 Kolkata bus corridors
-- [ ] Document findings and evaluation plots for the research paper
+- [x] Document findings and evaluation plots for the research paper
