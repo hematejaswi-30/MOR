@@ -15,7 +15,7 @@ import {
   haversineKm,
   searchStops
 } from '../shared/router.js';
-import { VALID_CROWD_LEVELS, validateRidePing } from './antiSpoof.js';
+import { VALID_CROWD_LEVELS, smoothCoordinate, validateRidePing } from './antiSpoof.js';
 import {
   addCommunityReport,
   confirmCommunityReport,
@@ -99,6 +99,7 @@ function upsertRide({
   direction,
   lat,
   lng,
+  accuracy = null,
   nearestStopId,
   crowd,
   isSimulated = false,
@@ -108,8 +109,8 @@ function upsertRide({
   const route = findRoute(routeId);
   if (!route) return { error: 'Unknown routeId.' };
   const safeCrowd = VALID_CROWD_LEVELS.includes(crowd) ? crowd : 'standing';
-  const numLat = Number(lat);
-  const numLng = Number(lng);
+  let numLat = Number(lat);
+  let numLng = Number(lng);
 
   const existing = activeRides.get(rideId);
   const now = Date.now();
@@ -119,11 +120,15 @@ function upsertRide({
       previousPing: existing ? { lat: existing.lat, lng: existing.lng, timestampMs: existing.updatedAt } : null,
       lat: numLat,
       lng: numLng,
-      timestampMs: now
+      timestampMs: now,
+      accuracy: accuracy !== null && accuracy !== undefined ? Number(accuracy) : null
     });
     if (!check.ok) {
       return { error: check.reason };
     }
+    const smoothed = smoothCoordinate(existing, numLat, numLng);
+    numLat = smoothed.lat;
+    numLng = smoothed.lng;
   }
 
   let computedBearing = Number.isFinite(Number(bearingDeg))

@@ -336,7 +336,81 @@ function getSliceBetween(route, fromStopId, toStopId) {
 }
 
 /**
- * Estimate live bus ETA (in minutes & stops) to a commuter's boarding stop.
+ * Snap a GPS coordinate (lat, lng) onto the nearest segment of a route's stop-to-stop polyline
+ * and compute cumulative along-route distance from the origin terminal.
+ */
+export function snapToRoutePolyline(lat, lng, route, direction = 'UP') {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !route?.stopIds?.length) {
+    return null;
+  }
+  const orderedIds = direction === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
+  const stops = orderedIds.map((id) => getStopById(id)).filter((s) => hasCoords(s));
+  if (stops.length === 0) return null;
+  if (stops.length === 1) {
+    return {
+      snappedLat: stops[0].lat,
+      snappedLng: stops[0].lng,
+      segmentIdx: 0,
+      t: 0,
+      offRouteKm: Number(haversineKm(lat, lng, stops[0].lat, stops[0].lng).toFixed(3)),
+      alongRouteKm: 0,
+      totalRouteKm: 0,
+      progressRatio: 0,
+      nearestStop: stops[0]
+    };
+  }
+
+  const cumKm = [0];
+  for (let i = 0; i < stops.length - 1; i += 1) {
+    cumKm.push(cumKm[i] + haversineKm(stops[i].lat, stops[i].lng, stops[i + 1].lat, stops[i + 1].lng));
+  }
+  const totalRouteKm = cumKm[cumKm.length - 1];
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+
+  let best = null;
+  for (let i = 0; i < stops.length - 1; i += 1) {
+    const a = stops[i];
+    const b = stops[i + 1];
+    const ax = a.lng * cosLat;
+    const ay = a.lat;
+    const bx = b.lng * cosLat;
+    const by = b.lat;
+    const px = lng * cosLat;
+    const py = lat;
+
+    const abx = bx - ax;
+    const aby = by - ay;
+    const abLenSq = abx * abx + aby * aby;
+    const t =
+      abLenSq > 0
+        ? Math.max(0, Math.min(1, ((px - ax) * abx + (py - ay) * aby) / abLenSq))
+        : 0;
+
+    const snappedLat = a.lat + (b.lat - a.lat) * t;
+    const snappedLng = a.lng + (b.lng - a.lng) * t;
+    const offRouteKm = haversineKm(lat, lng, snappedLat, snappedLng);
+
+    if (!best || offRouteKm < best.offRouteKm) {
+      const segLenKm = cumKm[i + 1] - cumKm[i];
+      const alongRouteKm = cumKm[i] + segLenKm * t;
+      best = {
+        snappedLat,
+        snappedLng,
+        segmentIdx: i,
+        t,
+        offRouteKm: Number(offRouteKm.toFixed(3)),
+        alongRouteKm: Number(alongRouteKm.toFixed(3)),
+        totalRouteKm: Number(totalRouteKm.toFixed(3)),
+        progressRatio: totalRouteKm > 0 ? Number((alongRouteKm / totalRouteKm).toFixed(4)) : 0,
+        nearestStop: t < 0.5 ? a : b
+      };
+    }
+  }
+  return best;
+}
+
+/**
+ * Estimate live bus ETA (in minutes & along-route distance) to a commuter's boarding stop.
  */
 export function estimateBusEtaToStop(ride, route, targetStopId) {
   if (!ride || !route || !targetStopId) return null;
@@ -344,6 +418,42 @@ export function estimateBusEtaToStop(ride, route, targetStopId) {
     ride.direction === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
   const targetIdx = orderedIds.indexOf(targetStopId);
   if (targetIdx === -1) return null;
+
+  const targetStop = getStopById(targetStopId);
+  const directDistKm = hasCoords(targetStop)
+    ? Number(haversineKm(ride.lat, ride.lng, targetStop.lat, targetStop.lng).toFixed(2))
+    : 0;
+
+  // Prefer continuous snap-to-route distance when coordinates are within 2.5 km of corridor
+  const snap =
+    Number.isFinite(ride.lat) && Number.isFinite(ride.lng)
+      ? snapToRoutePolyline(ride.lat, ride.lng, route, ride.direction)
+      : null;
+
+  if (snap && snap.offRouteKm <= 2.5) {
+    const targetAlongKm = estimateSegmentKm(orderedIds.slice(0, targetIdx + 1));
+    const remainingKm = Number((targetAlongKm - snap.alongRouteKm).toFixed(2));
+    if (remainingKm < -0.25) {
+      return { status: 'passed', stopsAway: 0, etaMins: 0, distanceKm: directDistKm };
+    }
+    const snappedBusIdx = Math.round(snap.segmentIdx + snap.t);
+    const stopsAway = Math.max(0, targetIdx - snappedBusIdx);
+    if (remainingKm <= 0.45) {
+      return {
+        status: 'approaching',
+        stopsAway: 0,
+        etaMins: 2,
+        distanceKm: Math.max(0, remainingKm)
+      };
+    }
+    const etaMins = Math.max(3, Math.round((remainingKm / 19) * 60 + stopsAway * 1.0));
+    return {
+      status: 'en_route',
+      stopsAway,
+      etaMins,
+      distanceKm: remainingKm
+    };
+  }
 
   let busIdx = ride.nearestStopId ? orderedIds.indexOf(ride.nearestStopId) : -1;
   if (busIdx === -1) {
@@ -359,11 +469,6 @@ export function estimateBusEtaToStop(ride, route, targetStopId) {
     });
   }
   if (busIdx === -1) busIdx = 0;
-
-  const targetStop = getStopById(targetStopId);
-  const directDistKm = hasCoords(targetStop)
-    ? Number(haversineKm(ride.lat, ride.lng, targetStop.lat, targetStop.lng).toFixed(2))
-    : 0;
 
   if (busIdx > targetIdx) {
     return { status: 'passed', stopsAway: 0, etaMins: 0, distanceKm: directDistKm };

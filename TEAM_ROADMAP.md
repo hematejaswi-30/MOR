@@ -48,8 +48,8 @@ This document captures our mentor's feedback and the core roadmap for the **Hack
 
 ### Routing & Backend (`shared/`, `server/`)
 - [x] Add `planTripsAtTime(fromStopId, toStopId, departureTime)` returning remaining bus count and stop-adjusted `lastBus` time
-- [ ] Add snap-to-route polyline distance & ETA helper in `shared/router.js`
-- [ ] Enforce strict GPS accuracy threshold + coordinate smoothing on live ride pings in `server/antiSpoof.js`
+- [x] Add snap-to-route polyline distance & ETA helper in `shared/router.js`
+- [x] Enforce strict GPS accuracy threshold + coordinate smoothing on live ride pings in `server/antiSpoof.js`
 
 ### Frontend & Offline (`client/`)
 - [x] Add `"Free At / Leave At"` time selector + **Last Bus Alert** badge in `MorSearchTab.jsx`

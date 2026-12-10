@@ -35,11 +35,33 @@ export function distanceKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function validateRidePing({ previousPing, lat, lng, timestampMs }) {
+export function smoothCoordinate(previousPing, lat, lng, alpha = 0.65) {
+  if (!previousPing || !Number.isFinite(previousPing.lat) || !Number.isFinite(previousPing.lng)) {
+    return { lat, lng };
+  }
+  const jumpKm = distanceKm(previousPing.lat, previousPing.lng, lat, lng);
+  // Only smooth small GPS jitter (< 350m); larger genuine travel moves directly
+  if (jumpKm >= 0.35) {
+    return { lat, lng };
+  }
+  return {
+    lat: previousPing.lat + (lat - previousPing.lat) * alpha,
+    lng: previousPing.lng + (lng - previousPing.lng) * alpha
+  };
+}
+
+export function validateRidePing({ previousPing, lat, lng, timestampMs, accuracy = null }) {
   if (!isWithinWestBengalBounds(lat, lng)) {
     return {
       ok: false,
       reason: 'Coordinates outside West Bengal service area.'
+    };
+  }
+
+  if (Number.isFinite(accuracy) && accuracy > 500) {
+    return {
+      ok: false,
+      reason: `GPS accuracy too coarse (±${Math.round(accuracy)}m). Use mobile GPS outdoors or manual stop selection.`
     };
   }
 

@@ -89,6 +89,7 @@ export function MorRideTab({
       direction,
       lat: userLocation.lat,
       lng: userLocation.lng,
+      accuracy: userLocation.accuracy ?? null,
       nearestStopId: nextStopId,
       crowd
     };
@@ -114,7 +115,7 @@ export function MorRideTab({
 
     const fallbackStop = getStopById(stopId) || getStopById(selectedRoute.stopIds[0]);
 
-    const sendCheckIn = (lat, lng, nearestStopId) => {
+    const sendCheckIn = (lat, lng, nearestStopId, accuracy = null) => {
       const rideId =
         myRideId ||
         session?.riderId ||
@@ -127,6 +128,7 @@ export function MorRideTab({
         direction,
         lat,
         lng,
+        accuracy,
         nearestStopId: nearestStopId || fallbackStop?.id,
         crowd,
         consent: true
@@ -156,15 +158,15 @@ export function MorRideTab({
       }
     };
 
-    if (userLocation && nearestMor?.distanceKm <= 55) {
+    if (userLocation && !userLocation.isManual && (userLocation.accuracy ?? 0) <= 500 && nearestMor?.distanceKm <= 55) {
       const matchedStopId =
         nearestMor?.stop && selectedRoute.stopIds.includes(nearestMor.stop.id)
           ? nearestMor.stop.id
           : fallbackStop?.id;
-      sendCheckIn(userLocation.lat, userLocation.lng, matchedStopId);
+      sendCheckIn(userLocation.lat, userLocation.lng, matchedStopId, userLocation.accuracy ?? null);
     } else {
       onRequestLocation?.();
-      sendCheckIn(fallbackStop.lat, fallbackStop.lng, fallbackStop?.id);
+      sendCheckIn(fallbackStop.lat, fallbackStop.lng, fallbackStop?.id, 25);
     }
   };
 

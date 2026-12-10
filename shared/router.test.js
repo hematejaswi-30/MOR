@@ -6,6 +6,7 @@ import {
   findNearestStop,
   calculateBearingDeg,
   estimateBusEtaToStop,
+  snapToRoutePolyline,
   estimateScheduledBusPositions,
   getUpcomingBusesForStop,
   getStopSchedulePlan,
@@ -208,4 +209,13 @@ test('getStopSchedulePlan computes remaining buses, stop-adjusted last bus, and 
   assert.equal(planMidnight.serviceEnded, true);
   assert.equal(planMidnight.remainingBuses, 0);
   assert.equal(planMidnight.upcomingAtTime.length, 0);
+});
+
+test('snapToRoutePolyline projects GPS coordinates onto route path for smooth ETA', () => {
+  const r215a = ROUTES.find((r) => r.id === 'r-215a');
+  const snap = snapToRoutePolyline(22.5936, 88.3915, r215a, 'UP');
+  assert.ok(snap);
+  assert.ok(snap.offRouteKm < 1.0);
+  assert.ok(snap.alongRouteKm >= 0 && snap.alongRouteKm <= snap.totalRouteKm);
+  assert.ok(snap.progressRatio >= 0 && snap.progressRatio <= 1);
 });
