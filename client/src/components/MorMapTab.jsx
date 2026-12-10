@@ -10,6 +10,7 @@ import {
   getZoneSummary
 } from '@shared/router.js';
 import { RouteSelect } from './RouteSelect.jsx';
+import { OfflineSchematicMap } from './OfflineSchematicMap.jsx';
 
 function createBusIcon(ride) {
   const bearing = Number.isFinite(ride.bearingDeg) ? ride.bearingDeg : 0;
@@ -47,6 +48,9 @@ export function MorMapTab({
   onSelectOrigin
 }) {
   const [onlySelectedRoute, setOnlySelectedRoute] = useState(true);
+  const [useSchematicMap, setUseSchematicMap] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false
+  );
   const [scheduleNowMs, setScheduleNowMs] = useState(() => Date.now());
   const zones = useMemo(() => getZoneSummary(), []);
   const [selectedZone, setSelectedZone] = useState(() => zones[0]?.name || '');
@@ -111,10 +115,19 @@ export function MorMapTab({
       zoom: 12
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 18
     }).addTo(map);
+
+    let tileErrors = 0;
+    tileLayer.on('tileerror', () => {
+      tileErrors += 1;
+      if (tileErrors >= 3) setUseSchematicMap(true);
+    });
+    tileLayer.on('tileload', () => {
+      tileErrors = 0;
+    });
 
     routeLayerRef.current = L.layerGroup().addTo(map);
     nearbyLayerRef.current = L.layerGroup().addTo(map);
@@ -431,6 +444,19 @@ export function MorMapTab({
                 {lang === 'bn' ? '📍 আমার অবস্থান' : '📍 Center on Me'}
               </button>
             )}
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setUseSchematicMap((prev) => !prev)}
+            >
+              {useSchematicMap
+                ? lang === 'bn'
+                  ? 'লাইভ টাইল ম্যাপ'
+                  : 'Live Tile Map'
+                : lang === 'bn'
+                  ? 'অফলাইন স্কিম্যাটিক'
+                  : 'Offline Schematic'}
+            </button>
             <RouteSelect
               value={activeRoute.id}
               onChange={setSelectedRouteId}
@@ -439,7 +465,19 @@ export function MorMapTab({
           </div>
         </div>
 
-        <div ref={mapElRef} className="map-container" />
+        <div
+          ref={mapElRef}
+          className="map-container"
+          style={useSchematicMap ? { display: 'none' } : undefined}
+        />
+        {useSchematicMap && (
+          <OfflineSchematicMap
+            route={activeRoute}
+            buses={busesToRender}
+            userLocation={userLocation}
+            lang={lang}
+          />
+        )}
 
         <div className="stack" style={{ gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>

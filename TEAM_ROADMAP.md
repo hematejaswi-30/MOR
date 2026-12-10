@@ -53,8 +53,8 @@ This document captures our mentor's feedback and the core roadmap for the **Hack
 
 ### Frontend & Offline (`client/`)
 - [x] Add `"Free At / Leave At"` time selector + **Last Bus Alert** badge in `MorSearchTab.jsx`
-- [ ] Add offline SVG/Canvas corridor map fallback when OSM tiles fail in `MorMapTab.jsx`
-- [ ] Add IndexedDB queue for offline fare reports and ride check-ins
+- [x] Add offline SVG/Canvas corridor map fallback when OSM tiles fail in `MorMapTab.jsx`
+- [x] Add IndexedDB queue for offline fare reports and ride check-ins
 
 ### Field Testing & Research Paper
 - [ ] Benchmark offline route & last-bus availability at `0 kbps` vs Google Maps / Chalo

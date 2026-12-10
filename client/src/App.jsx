@@ -26,6 +26,7 @@ import { MorMapTab } from './components/MorMapTab.jsx';
 import { MorFareTab } from './components/MorFareTab.jsx';
 import { MorRideTab } from './components/MorRideTab.jsx';
 import { LiveSurroundingsPanel } from './components/LiveSurroundingsPanel.jsx';
+import { flushPendingReports } from './utils/offlineQueue.js';
 
 const CACHE_KEY = 'mor_kolkata_transit_cache_v1';
 const COMMUNITY_CACHE_KEY = 'mor_community_reports_v1';
@@ -471,6 +472,29 @@ export default function App() {
       .catch(() => {
         // Offline fallback uses cached reports
       });
+
+    const syncOfflineQueue = () => {
+      flushPendingReports()
+        .then(({ synced, latestReports }) => {
+          if (synced > 0 && Array.isArray(latestReports)) {
+            setCommunityReports(latestReports);
+            try {
+              localStorage.setItem(COMMUNITY_CACHE_KEY, JSON.stringify(latestReports));
+            } catch {
+              // ignore storage quota
+            }
+          }
+        })
+        .catch(() => {
+          // still offline
+        });
+    };
+
+    syncOfflineQueue();
+    window.addEventListener('online', syncOfflineQueue);
+    return () => {
+      window.removeEventListener('online', syncOfflineQueue);
+    };
   }, []);
 
   // Connect to Socket.io backend for Mor Ride & crowd updates

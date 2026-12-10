@@ -3,6 +3,7 @@ import { IndianRupee, Info, CheckCircle2, MessageSquarePlus, ArrowLeftRight } fr
 import { ROUTES } from '@shared/kolkataTransitData.js';
 import { calculateFare, getStopById } from '@shared/router.js';
 import { RouteSelect } from './RouteSelect.jsx';
+import { enqueuePendingReport } from '../utils/offlineQueue.js';
 
 export function MorFareTab({
   lang,
@@ -72,10 +73,36 @@ export function MorFareTab({
           : 'Thanks! Added to the crowd-verified Kolkata bus dataset.'
       );
     } catch {
+      const saved = await enqueuePendingReport({
+        type: reportType,
+        routeId: route.id,
+        fromStopId: validFrom,
+        toStopId: validTo,
+        reportedFareInr: reportType === 'fare' ? Number(reportedFare || fare.typicalFareInr) : null,
+        hintText
+      });
+      setCommunityReports?.((prev) => [
+        {
+          id: saved.localId,
+          type: saved.type,
+          routeId: saved.routeId,
+          routeNumber: route.number,
+          fromStopId: saved.fromStopId,
+          toStopId: saved.toStopId,
+          reportedFareInr: saved.reportedFareInr,
+          hintText: saved.hintText,
+          confirmations: 1,
+          pendingSync: true,
+          createdAt: saved.queuedAt
+        },
+        ...(prev || [])
+      ]);
+      setHintText('');
+      setReportedFare('');
       setSubmitStatus(
         lang === 'bn'
-          ? 'অফলাইনে সাবমিট করা যাচ্ছে না—সার্ভার সংযুক্ত হলে আবার চেষ্টা করুন।'
-          : 'Cannot submit while offline — reconnect to sync with the open dataset.'
+          ? 'অফলাইনে সেভ হয়েছে (IndexedDB) — নেট এলে অটো সিঙ্ক হবে।'
+          : 'Saved offline in IndexedDB — will auto-sync when internet returns.'
       );
     }
   };
