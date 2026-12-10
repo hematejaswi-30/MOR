@@ -197,12 +197,15 @@ test('West Bengal zone catalog indexes 2000+ small bus stands and routes by zone
 
 test('getStopSchedulePlan computes remaining buses, stop-adjusted last bus, and late-night cutoff', () => {
   const r215a = ROUTES.find((r) => r.id === 'r-215a');
-  const plan8pm = getStopSchedulePlan(r215a, 'ultadanga', 'UP', 20 * 60);
+  const plan8pm = getStopSchedulePlan(r215a, 'ultadanga', 'UP', 20 * 60, Date.now(), 3);
   assert.equal(plan8pm.serviceEnded, false);
   assert.ok(plan8pm.remainingBuses >= 1);
   assert.ok(plan8pm.lastBusMins >= 20 * 60);
   assert.equal(plan8pm.leaveByMins, plan8pm.lastBusMins - 8);
   assert.ok(plan8pm.upcomingAtTime.length >= 1);
+  assert.equal(plan8pm.windowHours, 3);
+  assert.ok(plan8pm.windowDepartures.length >= 1);
+  assert.ok(plan8pm.fullTimetable.length >= plan8pm.windowDepartures.length);
   assert.match(formatMinsToClock(plan8pm.lastBusMins), /PM|AM/);
 
   const planMidnight = getStopSchedulePlan(r215a, 'ultadanga', 'UP', 23 * 60 + 50);

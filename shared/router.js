@@ -703,11 +703,13 @@ export function getStopSchedulePlan(
   stopId,
   direction = 'UP',
   plannedMinsToday = null,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  windowHours = 3
 ) {
   if (!route || !stopId) return null;
   const dir = direction === 'DOWN' ? 'DOWN' : 'UP';
   const freqMins = Math.max(5, Number(route.frequencyMins) || 12);
+  const safeWindowHours = Math.max(1, Math.min(6, Number(windowHours) || 3));
 
   const orderedIds = dir === 'DOWN' ? [...route.stopIds].reverse() : route.stopIds;
   const targetIdx = orderedIds.indexOf(stopId);
@@ -741,12 +743,24 @@ export function getStopSchedulePlan(
     : Math.floor((lastBusMins - effectiveStart) / freqMins) + 1;
 
   const upcomingAtTime = [];
+  const windowEndMins = queryMins + safeWindowHours * 60;
+  const windowDepartures = [];
+
   if (!serviceEnded) {
     for (let slot = 0; slot < 3; slot += 1) {
       const m = effectiveStart + slot * freqMins;
       if (m > lastBusMins) break;
       upcomingAtTime.push(m);
     }
+    const maxWindowLimit = Math.min(lastBusMins, windowEndMins);
+    for (let m = effectiveStart; m <= maxWindowLimit; m += freqMins) {
+      windowDepartures.push(m);
+    }
+  }
+
+  const fullTimetable = [];
+  for (let m = firstStopMins; m <= lastBusMins; m += freqMins) {
+    fullTimetable.push(m);
   }
 
   return {
@@ -758,6 +772,10 @@ export function getStopSchedulePlan(
     lastBusSoon: !serviceEnded && lastBusMins - queryMins <= 45,
     nextBusMins: upcomingAtTime[0] ?? null,
     upcomingAtTime,
+    windowHours: safeWindowHours,
+    windowDepartures,
+    windowCount: windowDepartures.length,
+    fullTimetable,
     minsFromTerminal
   };
 }
