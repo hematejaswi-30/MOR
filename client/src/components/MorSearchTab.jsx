@@ -1,7 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Mic,
-  MicOff,
   ArrowLeftRight,
   MapPin,
   IndianRupee,
@@ -9,13 +7,13 @@ import {
   Navigation,
   Sparkles,
   Radio,
-  Volume2,
-  VolumeX,
-  LocateFixed
+  LocateFixed,
+  ChevronDown,
+  ChevronUp,
+  Search
 } from 'lucide-react';
 import {
   searchStops,
-  parseVoiceQuery,
   findJourneys,
   findNearestStop,
   estimateBusEtaToStop,
@@ -24,20 +22,6 @@ import {
   formatMinsToClock,
   getStopById
 } from '@shared/router.js';
-import {
-  blobTo16kMonoWavBase64,
-  buildJourneySpeechText,
-  isTtsSupported,
-  speakText,
-  stopSpeaking
-} from '../utils/audio.js';
-
-const VOICE_EXAMPLES = [
-  'বাণীপুর থেকে উল্টোডাঙা',
-  'উল্টোডাঙা থেকে হাওড়া কোন বাস',
-  'হাওড়া যাব',
-  'Sector 5 jabo'
-];
 
 const EXTRA_LANDMARKS = [
   { keys: ['manipal', 'tim college', 'techno india', 'iem', 'sector v', 'sector 5'], lat: 22.57585, lng: 88.43135, name: 'Manipal / TIM / Sector V' },
@@ -230,21 +214,73 @@ export function MorSearchTab({
   locationStatus,
   onRequestLocation,
   onInspectMap,
-  onInspectFare
+  onInspectFare,
+  session,
+  onOpenAssistant
 }) {
-  const [voiceStatus, setVoiceStatus] = useState('');
-  const [listening, setListening] = useState(false);
-  const [voiceInput, setVoiceInput] = useState('');
-  const [voiceLang, setVoiceLang] = useState(lang === 'bn' ? 'bn-IN' : 'en-IN');
-  const [autoSpeak, setAutoSpeak] = useState(true);
-  const [speakingKey, setSpeakingKey] = useState(null);
-  const [indicAsrAvailable, setIndicAsrAvailable] = useState(false);
-  const [useIndicAsr, setUseIndicAsr] = useState(false);
+  const [geniffyBriefing, setGeniffyBriefing] = useState('');
+  const [savingRouteNote, setSavingRouteNote] = useState(false);
+  const [routeMemoryMsg, setRouteMemoryMsg] = useState('');
+
+  useEffect(() => {
+    if (!session) {
+      setGeniffyBriefing('');
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/memory/briefing?cue=commute+preferences+and+frequent+routes', {
+          credentials: 'include'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && data.hasMemory && data.briefing) {
+          setGeniffyBriefing(data.briefing);
+        }
+      } catch {
+        // ignore if offline
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [session]);
+
+  const handleSaveRouteToGeniffy = async () => {
+    const fromStop = getStopById(fromId);
+    const toStop = getStopById(toId);
+    if (!fromStop || !toStop || !session) return;
+    setSavingRouteNote(true);
+    setRouteMemoryMsg('');
+    try {
+      const note = `I frequently travel from ${fromStop.nameEn} to ${toStop.nameEn}.`;
+      const res = await fetch('/api/memory/note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ text: note })
+      });
+      if (res.ok) {
+        setRouteMemoryMsg(
+          lang === 'bn'
+            ? `Geniffy-তে সংরক্ষিত: ${fromStop.nameBn} → ${toStop.nameBn}`
+            : `Saved to Geniffy: ${fromStop.nameEn} → ${toStop.nameEn}`
+        );
+      }
+    } catch {
+      setRouteMemoryMsg('Could not save route to Geniffy.');
+    } finally {
+      setSavingRouteNote(false);
+    }
+  };
+  const [searchStatus, setSearchStatus] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
   const [fromDraft, setFromDraft] = useState('');
   const [toDraft, setToDraft] = useState('');
-  const [showVoicePanel, setShowVoicePanel] = useState(false);
   const [plannedTime, setPlannedTime] = useState('');
   const [windowHours, setWindowHours] = useState(3);
+  const [expandedDetailsKey, setExpandedDetailsKey] = useState(null);
   const [expandedTimetableKey, setExpandedTimetableKey] = useState(null);
   const [clockNowMs, setClockNowMs] = useState(() => Date.now());
 
@@ -262,39 +298,6 @@ export function MorSearchTab({
     const s = getStopById(toId);
     if (s) setToDraft(lang === 'bn' ? s.nameBn : s.nameEn);
   }, [toId, lang]);
-
-  const recognitionRef = useRef(null);
-  const mediaRecorderRef = useRef(null);
-  const mediaStreamRef = useRef(null);
-  const audioChunksRef = useRef([]);
-
-  useEffect(() => {
-    setVoiceLang(lang === 'bn' ? 'bn-IN' : 'en-IN');
-  }, [lang]);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/health')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (active && data?.indicAsrConfigured) {
-          setIndicAsrAvailable(true);
-        }
-      })
-      .catch(() => {
-        // Offline mode: browser search & TTS still work
-      });
-
-    return () => {
-      active = false;
-      recognitionRef.current?.abort?.();
-      if (mediaRecorderRef.current?.state === 'recording') {
-        mediaRecorderRef.current.stop();
-      }
-      mediaStreamRef.current?.getTracks?.().forEach((t) => t.stop());
-      stopSpeaking();
-    };
-  }, []);
 
   const journeys = useMemo(() => findJourneys(fromId, toId), [fromId, toId]);
 
@@ -323,267 +326,10 @@ export function MorSearchTab({
     return map;
   }, [activeRides]);
 
-  const handleSpeakJourney = (journey, key) => {
-    if (speakingKey === key) {
-      stopSpeaking();
-      setSpeakingKey(null);
-      return;
-    }
-
-    const text = buildJourneySpeechText(journey, lang);
-    speakText(text, lang, {
-      onStart: () => setSpeakingKey(key),
-      onEnd: () => setSpeakingKey(null),
-      onError: () => setSpeakingKey(null)
-    });
-  };
-
-  const speakTopResult = (nextFromId, nextToId) => {
-    if (!autoSpeak || !isTtsSupported()) return;
-    const computed = findJourneys(nextFromId, nextToId);
-    const best = computed.direct[0] || computed.transfers[0];
-    if (!best) return;
-
-    const key = computed.direct[0] ? 'direct-0' : 'transfer-0';
-    const text = buildJourneySpeechText(best, lang);
-    speakText(text, lang, {
-      onStart: () => setSpeakingKey(key),
-      onEnd: () => setSpeakingKey(null),
-      onError: () => setSpeakingKey(null)
-    });
-  };
-
-  const applyNaturalQuery = (transcript, { fromVoice = false } = {}) => {
-    setVoiceInput(transcript);
-    const parsed = parseVoiceQuery(transcript);
-
-    if (parsed.mode === 'origin_destination' && parsed.fromStop && parsed.toStop) {
-      setFromId(parsed.fromStop.id);
-      setToId(parsed.toStop.id);
-      setVoiceStatus(
-        lang === 'bn'
-          ? `বোঝা গেছে: ${parsed.fromStop.nameBn} → ${parsed.toStop.nameBn}`
-          : `Matched: ${parsed.fromStop.nameEn} → ${parsed.toStop.nameEn}`
-      );
-      if (fromVoice) speakTopResult(parsed.fromStop.id, parsed.toStop.id);
-      return;
-    }
-
-    if (parsed.toStop) {
-      setToId(parsed.toStop.id);
-      setVoiceStatus(
-        lang === 'bn'
-          ? `গন্তব্য সেট হয়েছে: ${parsed.toStop.nameBn} (উৎস: ${getStopById(fromId)?.nameBn || ''})`
-          : `Destination set: ${parsed.toStop.nameEn} (from ${getStopById(fromId)?.nameEn || 'current origin'})`
-      );
-      if (fromVoice) speakTopResult(fromId, parsed.toStop.id);
-      return;
-    }
-
-    if (parsed.fromStop) {
-      setFromId(parsed.fromStop.id);
-      setVoiceStatus(
-        lang === 'bn'
-          ? `শুরুর মোড় সেট হয়েছে: ${parsed.fromStop.nameBn}`
-          : `Matched origin: ${parsed.fromStop.nameEn}`
-      );
-      return;
-    }
-
-    setVoiceStatus(
-      lang === 'bn'
-        ? 'দুঃখিত, "হাওড়া যাব" বা "উল্টোডাঙা থেকে হাওড়া" এভাবে বলুন বা লিখুন।'
-        : 'Try phrasing like "Howrah", "Sector 5 jabo", or "Ultadanga to Howrah".'
-    );
-  };
-
-  const stopAllCapture = () => {
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.stop();
-      } catch {
-        // ignore stop errors
-      }
-    }
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
-      mediaRecorderRef.current.stop();
-    }
-    setListening(false);
-  };
-
-  const startIndicConformerCapture = async () => {
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setVoiceStatus(
-        lang === 'bn'
-          ? 'এই ব্রাউজারে অডিও রেকর্ডিং সাপোর্ট নেই।'
-          : 'Audio recording (MediaRecorder) is unavailable in this browser.'
-      );
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaStreamRef.current = stream;
-      audioChunksRef.current = [];
-
-      const recorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = recorder;
-
-      recorder.ondataavailable = (ev) => {
-        if (ev.data?.size > 0) audioChunksRef.current.push(ev.data);
-      };
-
-      recorder.onstop = async () => {
-        setListening(false);
-        stream.getTracks().forEach((t) => t.stop());
-        mediaStreamRef.current = null;
-
-        const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType || 'audio/webm' });
-        if (!blob.size) return;
-
-        setVoiceStatus(
-          lang === 'bn'
-            ? 'IndicConformerASR-এ বাংলা অডিও বিশ্লেষণ হচ্ছে...'
-            : 'Transcribing 16 kHz mono audio with AI4Bharat IndicConformerASR...'
-        );
-
-        try {
-          const audioBase64 = await blobTo16kMonoWavBase64(blob);
-          const resp = await fetch('/api/asr', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              audioBase64,
-              lang: voiceLang.startsWith('bn') ? 'bn' : 'en',
-              decoding: 'ctc'
-            })
-          });
-          const data = await resp.json();
-          if (!resp.ok || !data?.transcript) {
-            setVoiceStatus(
-              data?.error ||
-                (lang === 'bn'
-                  ? 'IndicConformerASR থেকে উত্তর পাওয়া যায়নি—নিচের নমুনা বা টেক্সট ব্যবহার করুন।'
-                  : 'IndicConformerASR unavailable — use Browser Voice or type your destination below.')
-            );
-            return;
-          }
-          applyNaturalQuery(data.transcript, { fromVoice: true });
-        } catch {
-          setVoiceStatus(
-            lang === 'bn'
-              ? 'অফলাইন বা ASR সার্ভার বন্ধ—নিচের নমুনা বা টেক্সট সার্চ ব্যবহার করুন।'
-              : 'ASR request failed (offline or server not running) — type or tap a landmark below.'
-          );
-        }
-      };
-
-      setListening(true);
-      setVoiceStatus(
-        lang === 'bn'
-          ? 'রেকর্ড হচ্ছে... কথা শেষ হলে আবার চাপুন (IndicConformer 16kHz)'
-          : 'Recording for IndicConformerASR... tap Stop when done'
-      );
-      recorder.start();
-    } catch {
-      setListening(false);
-      setVoiceStatus(
-        lang === 'bn'
-          ? 'মাইক্রোফোন অনুমতি দেওয়া হয়নি।'
-          : 'Microphone permission denied — allow mic access or type below.'
-      );
-    }
-  };
-
-  const handleVoiceCapture = () => {
-    if (listening) {
-      stopAllCapture();
-      return;
-    }
-
-    stopSpeaking();
-
-    if (useIndicAsr && indicAsrAvailable) {
-      startIndicConformerCapture();
-      return;
-    }
-
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      setVoiceStatus(
-        lang === 'bn'
-          ? 'এই ব্রাউজারে মাইক্রোফোন ভয়েস সাপোর্ট নেই—নিচের নমুনা বাক্য চাপুন বা টাইপ করুন।'
-          : 'Browser SpeechRecognition unavailable here — tap a sample phrase or type a Bengali/English query below.'
-      );
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognitionRef.current = recognition;
-    recognition.lang = voiceLang;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
-
-    setListening(true);
-    setVoiceStatus(
-      voiceLang.startsWith('bn')
-        ? 'শুনছি (বাংলা)... গন্তব্য বলুন, যেমন "হাওড়া যাব"'
-        : 'Listening... say destination, e.g. "Howrah" or "Sector 5 to Esplanade"'
-    );
-
-    recognition.onresult = (event) => {
-      const result = event.results[event.results.length - 1];
-      const transcript = result?.[0]?.transcript || '';
-      setVoiceInput(transcript);
-      if (result?.isFinal) {
-        setListening(false);
-        applyNaturalQuery(transcript, { fromVoice: true });
-      }
-    };
-
-    recognition.onerror = (event) => {
-      setListening(false);
-      const code = event?.error;
-      if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setVoiceStatus(
-          lang === 'bn'
-            ? 'মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ আছে—অনুমতি দিন বা টাইপ করুন।'
-            : 'Microphone permission blocked — allow mic access or type below.'
-        );
-      } else if (code === 'network') {
-        setVoiceStatus(
-          lang === 'bn'
-            ? 'অফলাইনে ব্রাউজার ভয়েস কাজ করে না—নিচের অফলাইন সার্চ বা ল্যান্ডমার্ক ব্যবহার করুন।'
-            : 'Browser SpeechRecognition needs internet. Offline route & fare search below still works 100%.'
-        );
-      } else if (code === 'no-speech') {
-        setVoiceStatus(
-          lang === 'bn'
-            ? 'কোনো কথা শোনা যায়নি—আবার চেষ্টা করুন।'
-            : 'No speech detected — tap Speak Query and try again.'
-        );
-      } else {
-        setVoiceStatus(
-          lang === 'bn'
-            ? 'ভয়েস নেওয়া যায়নি—নিচের নমুনা বা টেক্সট সার্চ ব্যবহার করুন।'
-            : 'Could not capture audio — use the natural-query box or sample chips below.'
-        );
-      }
-    };
-
-    recognition.onend = () => {
-      setListening(false);
-      recognitionRef.current = null;
-    };
-
-    recognition.start();
-  };
-
   const handleUseNearestMor = () => {
     if (nearestMor?.stop) {
       setFromId(nearestMor.stop.id);
-      setVoiceStatus(
+      setSearchStatus(
         lang === 'bn'
           ? `নিকটবর্তী মোড়: ${nearestMor.stop.nameBn} (~${nearestMor.distanceKm} কিমি)`
           : `Nearest mor set: ${nearestMor.stop.nameEn} (~${nearestMor.distanceKm} km away)`
@@ -592,7 +338,7 @@ export function MorSearchTab({
     }
 
     onRequestLocation?.();
-    setVoiceStatus(
+    setSearchStatus(
       locationStatus === 'denied'
         ? lang === 'bn'
           ? 'ব্রাউজারে লোকেশন অনুমতি বন্ধ আছে—অনুমতি দিন বা ম্যানুয়ালি বেছে নিন।'
@@ -604,17 +350,16 @@ export function MorSearchTab({
   };
 
   const handleResolvePlaceForField = async (field, query) => {
-    setVoiceStatus(
+    setSearchStatus(
       lang === 'bn'
         ? `"${query}"-এর নিকটতম বাস স্টপ খোঁজা হচ্ছে...`
         : `Finding nearest bus stop to "${query}"...`
     );
     const res = await resolveAnyPlaceToNearestStop(query);
     if (!res) {
-      setVoiceStatus(
+      setSearchStatus(
         lang === 'bn'
           ? `"${query}" পশ্চিমবঙ্গে পাওয়া যায়নি—নিকটবর্তী এলাকার নাম লিখুন।`
-          : `Could not locate "${query}" in West Bengal — try a nearby landmark or area.`
       );
       return null;
     }
@@ -1063,6 +808,68 @@ export function MorSearchTab({
 
   return (
     <div className="stack">
+      {session && (
+        <div
+          className="card"
+          style={{
+            padding: '10px 14px',
+            background: '#fff7ed',
+            borderColor: '#fed7aa',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            flexWrap: 'wrap'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 220 }}>
+            <Sparkles size={16} color="#c2410c" />
+            <div style={{ fontSize: '0.8rem', color: '#7c2d12' }}>
+              {geniffyBriefing ? (
+                <span>
+                  <strong>Geniffy remembers:</strong>{' '}
+                  {geniffyBriefing.split('\n')[0].slice(0, 140)}
+                  {geniffyBriefing.length > 140 ? '…' : ''}
+                </span>
+              ) : (
+                <span>
+                  {lang === 'bn'
+                    ? 'আপনার নিয়মিত রুট Geniffy-তে সংরক্ষণ করুন যাতে পরে মনে থাকে।'
+                    : 'Save your frequent route to Geniffy so Mor remembers it across sessions.'}
+                </span>
+              )}
+              {routeMemoryMsg && (
+                <div style={{ color: '#047857', fontWeight: 700, marginTop: 2 }}>{routeMemoryMsg}</div>
+              )}
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ fontSize: '0.76rem', padding: '5px 10px' }}
+              onClick={handleSaveRouteToGeniffy}
+              disabled={savingRouteNote}
+            >
+              {savingRouteNote
+                ? 'Saving...'
+                : lang === 'bn'
+                ? 'এই রুট সংরক্ষণ করুন'
+                : 'Remember This Route'}
+            </button>
+            <button
+              type="button"
+              className="btn-dark"
+              style={{ height: 30, fontSize: '0.76rem' }}
+              onClick={() => onOpenAssistant?.()}
+            >
+              <Sparkles size={13} />
+              {lang === 'bn' ? 'মোড় এআই' : 'Ask Mor AI'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* 1. Primary Origin / Destination Search Card (Top) */}
       <form className="card stack" onSubmit={handleCommitFromTo}>
         <div

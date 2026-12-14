@@ -1,3 +1,6 @@
+import { loadEnv } from './env.js';
+loadEnv();
+
 import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -22,6 +25,22 @@ import {
   listCommunityReports
 } from './communityStore.js';
 import { geocodeWestBengalPlace, getNearbyTransit } from './nearbyService.js';
+import {
+  clearSessionCookie,
+  getAuthenticatedUser,
+  requireAuth,
+  setSessionCookie,
+  signInUser
+} from './authSession.js';
+import { handleAssistantChat } from './assistantService.js';
+import {
+  correctUserMemory,
+  forgetUserSpace,
+  formatGeniffyError,
+  listUserMemories,
+  recallUserBriefing,
+  rememberUserTurn
+} from './geniffyMemory.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -178,8 +197,134 @@ app.get('/api/health', (_req, res) => {
     ok: true,
     activeRides: serializeRides().length,
     service: 'mor-api',
-    indicAsrConfigured: Boolean(INDIC_ASR_URL)
+    indicAsrConfigured: Boolean(INDIC_ASR_URL),
+    geniffyConfigured: Boolean(process.env.GENIFFY_API_KEY?.trim())
   });
+});
+
+// Server-side commuter sign-in (user_id always comes from verified session, never request body)
+app.get('/api/auth/me', (req, res) => {
+  res.json({ user: getAuthenticatedUser(req) });
+});
+
+app.post('/api/auth/signin', (req, res) => {
+  const { name } = req.body || {};
+  const user = signInUser(name);
+  setSessionCookie(res, user);
+  return res.json({ user });
+});
+
+app.post('/api/auth/signout', (_req, res) => {
+  clearSessionCookie(res);
+  return res.json({ ok: true });
+});
+
+// Geniffy Path 1: Recall -> Respond -> Remember (per-user isolated space)
+app.post('/api/assistant/chat', requireAuth, async (req, res) => {
+  const { message } = req.body || {};
+  if (!message || typeof message !== 'string' || !message.trim()) {
+    return res.status(400).json({ error: 'message is required.' });
+  }
+  try {
+    const result = await handleAssistantChat({
+      userId: req.authUser.id,
+      message: message.trim(),
+      activeRides: serializeRides()
+    });
+    return res.json(result);
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'assistant:chat');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
+});
+
+app.get('/api/memory', requireAuth, async (req, res) => {
+  try {
+    const page = await listUserMemories(req.authUser.id, 50);
+    return res.json({
+      space: `user_${req.authUser.id}`,
+      memories: page.memories || [],
+      total: page.total || 0
+    });
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'memory:list');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
+});
+
+app.get('/api/memory/briefing', requireAuth, async (req, res) => {
+  const cue = String(req.query.cue || 'Kolkata bus commute preferences and frequent stops').trim();
+  try {
+    const result = await recallUserBriefing(req.authUser.id, cue);
+    return res.json({
+      space: `user_${req.authUser.id}`,
+      briefing: result.briefing,
+      hasMemory: result.hasMemory
+    });
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'memory:briefing');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
+});
+
+app.post('/api/memory/note', requireAuth, async (req, res) => {
+  const { text } = req.body || {};
+  if (!text || typeof text !== 'string' || !text.trim()) {
+    return res.status(400).json({ error: 'Note text is required.' });
+  }
+  try {
+    const source = await rememberUserTurn(req.authUser.id, text.trim());
+    return res.json({
+      ok: true,
+      space: `user_${req.authUser.id}`,
+      sourceId: source?.id || null
+    });
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'memory:note');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
+});
+
+app.post('/api/memory/correct', requireAuth, async (req, res) => {
+  const { id, text } = req.body || {};
+  if (!id || !text || typeof text !== 'string' || !text.trim()) {
+    return res.status(400).json({ error: 'Memory id and corrected text are required.' });
+  }
+  try {
+    const result = await correctUserMemory(req.authUser.id, id, text.trim());
+    return res.json(result);
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'memory:correct');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
+});
+
+app.post('/api/memory/forget', requireAuth, async (req, res) => {
+  try {
+    const result = await forgetUserSpace(req.authUser.id);
+    return res.json(result);
+  } catch (err) {
+    const formatted = formatGeniffyError(err, 'memory:forget');
+    return res.status(formatted.status).json({
+      error: formatted.error,
+      requestId: formatted.requestId
+    });
+  }
 });
 
 // Proxy 16 kHz mono WAV audio to a running AI4Bharat IndicConformerASR service

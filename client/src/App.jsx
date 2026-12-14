@@ -9,7 +9,8 @@ import {
   WifiOff,
   LocateFixed,
   UserCheck,
-  LogOut
+  LogOut,
+  Sparkles
 } from 'lucide-react';
 import { DATA_DISCLAIMER, ROUTES, STOPS } from '@shared/kolkataTransitData.js';
 import {
@@ -25,6 +26,7 @@ import { MorSearchTab } from './components/MorSearchTab.jsx';
 import { MorMapTab } from './components/MorMapTab.jsx';
 import { MorFareTab } from './components/MorFareTab.jsx';
 import { MorRideTab } from './components/MorRideTab.jsx';
+import { MorAssistantTab } from './components/MorAssistantTab.jsx';
 import { LiveSurroundingsPanel } from './components/LiveSurroundingsPanel.jsx';
 import { flushPendingReports } from './utils/offlineQueue.js';
 
@@ -120,6 +122,31 @@ export default function App() {
   const localSimConfigsRef = useRef([]);
   const localSimTimerRef = useRef(null);
   const localRidesMapRef = useRef(new Map());
+
+  useEffect(() => {
+    if (!session?.name) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const meRes = await fetch('/api/auth/me', { credentials: 'include' });
+        if (!meRes.ok) return;
+        const meData = await meRes.json();
+        if (!meData.user && !cancelled) {
+          await fetch('/api/auth/signin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ name: session.name })
+          });
+        }
+      } catch {
+        // ignore if offline
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.name]);
 
   const handleSetFromId = useCallback((nextId) => {
     userEditedFromRef.current = true;
@@ -238,12 +265,27 @@ export default function App() {
     };
   }, [startLocationWatch]);
 
-  const handleSignInSubmit = (e) => {
+  const handleSignInSubmit = async (e) => {
     e.preventDefault();
     const cleanName = signInName.trim() || (lang === 'bn' ? 'কলকাতা যাত্রী' : 'Kolkata Rider');
+    let serverUser = null;
+    try {
+      const res = await fetch('/api/auth/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ name: cleanName })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        serverUser = data.user || null;
+      }
+    } catch {
+      // fallback to local session if offline
+    }
     const nextSession = {
-      riderId: session?.riderId || `rider-${Math.random().toString(36).slice(2, 8)}`,
-      name: cleanName,
+      riderId: serverUser?.id || session?.riderId || `rider-${Math.random().toString(36).slice(2, 8)}`,
+      name: serverUser?.name || cleanName,
       signedInAt: Date.now()
     };
     setSession(nextSession);
@@ -258,7 +300,12 @@ export default function App() {
     startLocationWatch();
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    try {
+      await fetch('/api/auth/signout', { method: 'POST', credentials: 'include' });
+    } catch {
+      // ignore
+    }
     setSession(null);
     try {
       localStorage.removeItem(SESSION_KEY);
@@ -828,7 +875,8 @@ export default function App() {
     { id: 'search', icon: Search, en: 'Mor Search', bn: 'মোড় সার্চ' },
     { id: 'map', icon: MapIcon, en: 'Mor Map', bn: 'মোড় ম্যাপ' },
     { id: 'fare', icon: IndianRupee, en: 'Mor Fare', bn: 'মোড় ভাড়া' },
-    { id: 'ride', icon: Radio, en: 'Mor Ride', bn: 'মোড় রাইড' }
+    { id: 'ride', icon: Radio, en: 'Mor Ride', bn: 'মোড় রাইড' },
+    { id: 'assistant', icon: Sparkles, en: 'Mor AI', bn: 'মোড় এআই' }
   ];
 
   return (
@@ -1033,6 +1081,8 @@ export default function App() {
               onRequestLocation={startLocationWatch}
               onInspectMap={handleInspectMap}
               onInspectFare={handleInspectFare}
+              session={session}
+              onOpenAssistant={() => setActiveTab('assistant')}
             />
           )}
 
@@ -1096,6 +1146,14 @@ export default function App() {
               session={session}
               preselectedRouteId={ridePreset?.routeId}
               preselectedDirection={ridePreset?.direction}
+            />
+          )}
+
+          {activeTab === 'assistant' && (
+            <MorAssistantTab
+              lang={lang}
+              session={session}
+              onOpenSignIn={() => setShowSignIn(true)}
             />
           )}
         </main>

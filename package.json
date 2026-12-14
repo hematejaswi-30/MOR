@@ -14,11 +14,13 @@
     "import:wb": "node scripts/import-wb-network.js",
     "harvest:osm": "node scripts/harvest-osm-tiles.js",
     "benchmark": "node scripts/benchmark-paper.js",
-    "test": "node --test shared/router.test.js server/antiSpoof.test.js"
+    "test": "node --test shared/router.test.js server/antiSpoof.test.js server/geniffyMemory.test.js",
+    "test:geniffy": "node --test scripts/test-geniffy-live.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.2",
+    "geniffy": "^0.8.0",
     "socket.io": "^4.8.1"
   }
 }

@@ -5,6 +5,7 @@ dist/
 gtfs/
 .env
 .env.*
+!.env.example
 *.log
 npm-debug.log*
 .DS_Store
