@@ -360,6 +360,7 @@ export function MorSearchTab({
       setSearchStatus(
         lang === 'bn'
           ? `"${query}" পশ্চিমবঙ্গে পাওয়া যায়নি—নিকটবর্তী এলাকার নাম লিখুন।`
+          : `"${query}" could not be found in West Bengal. Try a nearby place name.`
       );
       return null;
     }
