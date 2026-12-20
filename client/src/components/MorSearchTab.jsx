@@ -360,7 +360,7 @@ export function MorSearchTab({
       setSearchStatus(
         lang === 'bn'
           ? `"${query}" পশ্চিমবঙ্গে পাওয়া যায়নি—নিকটবর্তী এলাকার নাম লিখুন।`
-          : `"${query}" could not be found in West Bengal. Try a nearby place name.`
+          : `Could not locate "${query}" in West Bengal — try a nearby landmark or area.`
       );
       return null;
     }
@@ -371,7 +371,7 @@ export function MorSearchTab({
       setToId(res.stop.id);
       setToDraft(lang === 'bn' ? res.stop.nameBn : res.stop.nameEn);
     }
-    setVoiceStatus(
+    setSearchStatus(
       lang === 'bn'
         ? `📍 "${res.placeName}" → নিকটতম বাস স্টপ: ${res.stop.nameBn} (${res.distanceKm} কিমি)`
         : `📍 "${res.placeName}" → Nearest bus stop: ${res.stop.nameEn} (${res.distanceKm} km away)`
@@ -409,10 +409,11 @@ export function MorSearchTab({
     }
 
     if (fromMatch && toMatch) {
-      setVoiceStatus(
+      setHasSearched(true);
+      setSearchStatus(
         lang === 'bn'
           ? `রুট আপডেট হয়েছে: ${fromMatch.nameBn} → ${toMatch.nameBn}`
-          : `Updated route: ${fromMatch.nameEn} → ${toMatch.nameEn}`
+          : `Showing buses: ${fromMatch.nameEn} → ${toMatch.nameEn}`
       );
     }
   };
@@ -461,9 +462,10 @@ export function MorSearchTab({
     );
 
     const speakKey = `${journey.type}-${idx}`;
+    const isDetailsOpen = expandedDetailsKey === speakKey;
     const isTimetableOpen = expandedTimetableKey === speakKey;
     const isGovtRoute = /wbtc|cstc|sbstc|nbstc|govt|state/i.test(firstLeg.route.operatorType || '');
-    const isSpeaking = speakingKey === speakKey;
+    const nextBus = upcomingBuses[0] || null;
 
     return (
       <div key={speakKey} className="route-card">
@@ -481,12 +483,6 @@ export function MorSearchTab({
               </React.Fragment>
             ))}
 
-            {firstLeg.route.yatriSathiCovered && (
-              <span className="badge badge-ys">
-                {lang === 'bn' ? 'Yatri Sathi সহায়ক' : 'Also on Yatri Sathi'}
-              </span>
-            )}
-
             {liveMatches.length > 0 && (
               <span className="badge badge-live">
                 <Radio size={12} />
@@ -499,209 +495,61 @@ export function MorSearchTab({
                       ? `~${bestIncoming.eta.etaMins} মি. দূরে`
                       : `~${bestIncoming.eta.etaMins}m away`
                   : `${liveMatches.length} ${lang === 'bn' ? 'লাইভ' : 'Live'}`}
-                {' • '}
-                {liveMatches[0].crowd === 'seats'
-                  ? lang === 'bn'
-                    ? 'সিট আছে'
-                    : 'Seats'
-                  : liveMatches[0].crowd === 'packed'
-                    ? lang === 'bn'
-                      ? 'ভিড়'
-                      : 'Packed'
-                    : lang === 'bn'
-                      ? 'দাঁড়িয়ে'
-                      : 'Standing'}
-                {liveMatches[0].confirmations > 1 ? ` (${liveMatches[0].confirmations})` : ''}
-              </span>
-            )}
-
-            {matchingReport && (
-              <span className="badge" style={{ background: '#ecfdf5', color: '#065f46' }}>
-                ✓ {matchingReport.confirmations} {lang === 'bn' ? 'জন যাচাই করেছে' : 'crowd verified'}
               </span>
             )}
           </div>
 
-          <div style={{ textAlign: 'right', fontSize: '0.82rem', color: '#475569', fontWeight: 700 }}>
-            <Clock size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-            ~{journey.estimatedMinutes} {lang === 'bn' ? 'মিনিট' : 'mins'} •{' '}
+          <div style={{ fontSize: '0.84rem', color: '#0f172a', fontWeight: 700 }}>
+            ₹{journey.totalTypicalFareInr} • ~{journey.estimatedMinutes} {lang === 'bn' ? 'মি.' : 'm'} •{' '}
             {journey.totalStops} {lang === 'bn' ? 'স্টপ' : 'stops'}
           </div>
         </div>
 
-        <div style={{ fontSize: '0.92rem', fontWeight: 700 }}>
-          {journey.type === 'direct'
-            ? lang === 'bn'
-              ? firstLeg.route.nameBn
-              : firstLeg.route.nameEn
-            : lang === 'bn'
-              ? `${journey.transferStop.nameBn}-এ বাস বদলান`
-              : `Change bus at ${journey.transferStop.nameEn}`}
-        </div>
-
-        <div className="fare-box">
-          <span>
-            <IndianRupee size={13} style={{ verticalAlign: 'middle' }} />
-            <strong>{lang === 'bn' ? 'প্রচলিত ভাড়া:' : 'Typical Fare:'}</strong> ₹
-            {journey.totalTypicalFareInr}
-          </span>
-          <span style={{ color: '#64748b' }}>
-            ({lang === 'bn' ? 'সরকারি স্ল্যাব:' : 'Official slab:'} ₹
-            {journey.totalOfficialFareInr})
-          </span>
-          <span style={{ color: '#64748b' }}>
-            {lang === 'bn' ? 'প্রতি' : 'Every'} {firstLeg.route.frequencyMins}{' '}
-            {lang === 'bn' ? 'মি.' : 'min'}
-          </span>
-          {schedulePlan && (
-            <span
-              className="badge"
-              style={{
-                background: schedulePlan.serviceEnded
-                  ? '#fff1f2'
-                  : schedulePlan.lastBusSoon
-                    ? '#fff7ed'
-                    : '#f1f5f9',
-                color: schedulePlan.serviceEnded
-                  ? '#be123c'
-                  : schedulePlan.lastBusSoon
-                    ? '#c2410c'
-                    : '#334155',
-                border: schedulePlan.lastBusSoon && !schedulePlan.serviceEnded
-                  ? '1px solid #fed7aa'
-                  : '1px solid transparent'
-              }}
-            >
-              {schedulePlan.serviceEnded
-                ? lang === 'bn'
-                  ? `শেষ বাস (${firstLeg.fromStop.nameBn}): গেছে (${formatMinsToClock(schedulePlan.lastBusMins)})`
-                  : `Last Bus (${firstLeg.fromStop.nameEn}): Passed (${formatMinsToClock(schedulePlan.lastBusMins)})`
-                : lang === 'bn'
-                  ? `শেষ বাস (${firstLeg.fromStop.nameBn}): ${formatMinsToClock(schedulePlan.lastBusMins)} • আজ ${schedulePlan.remainingBuses}টি বাকি`
-                  : `Last Bus (${firstLeg.fromStop.nameEn}): ${formatMinsToClock(schedulePlan.lastBusMins)} • ${schedulePlan.remainingBuses} left today`}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>
+            {journey.type === 'direct'
+              ? lang === 'bn'
+                ? firstLeg.route.nameBn
+                : firstLeg.route.nameEn
+              : lang === 'bn'
+                ? `${journey.transferStop.nameBn}-এ বাস বদলান`
+                : `Change bus at ${journey.transferStop.nameEn}`}
+          </div>
+          {nextBus && (
+            <span className="badge" style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1' }}>
+              <Clock size={12} />
+              {lang === 'bn' ? `পরবর্তী: ${nextBus.etaMins} মি.` : `Next in ${nextBus.etaMins}m`}
             </span>
           )}
         </div>
 
-        {/* Clearly Labeled Next 3 Buses + 2-3 Hour Window */}
-        {schedulePlan && (
-          <div className="stack" style={{ gap: 6, fontSize: '0.79rem' }}>
-            {plannedMinsToday === null && upcomingBuses.length > 0 && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <strong style={{ color: '#0f172a' }}>
-                  {lang === 'bn'
-                    ? `পরবর্তী ৩টি বাস (${firstLeg.fromStop.nameBn}):`
-                    : `Next 3 Buses (${firstLeg.fromStop.nameEn}):`}
-                </strong>
-                {upcomingBuses.map((bus) => {
-                  const clockStr = new Date(bus.arrivalMs).toLocaleTimeString([], {
-                    hour: 'numeric',
-                    minute: '2-digit'
-                  });
-                  const isLive = bus.source === 'live';
-                  return (
-                    <span
-                      key={bus.id}
-                      className="badge"
-                      style={{
-                        background: isLive ? '#ecfdf5' : '#f1f5f9',
-                        color: isLive ? '#065f46' : '#334155',
-                        border: `1px solid ${isLive ? '#a7f3d0' : '#cbd5e1'}`
-                      }}
-                    >
-                      {isLive ? '● LIVE ' : ''}
-                      {clockStr} ({lang === 'bn' ? `${bus.etaMins} মি. পরে` : `in ${bus.etaMins}m`})
-                    </span>
-                  );
-                })}
-              </div>
-            )}
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <strong style={{ color: '#0f172a' }}>
-                {plannedMinsToday !== null
-                  ? lang === 'bn'
-                    ? `${formatMinsToClock(plannedMinsToday)}-এর পর ${windowHours} ঘণ্টায় (${schedulePlan.windowCount}টি বাস):`
-                    : `Next ${windowHours} Hours after ${formatMinsToClock(plannedMinsToday)} (${schedulePlan.windowCount} buses):`
-                  : lang === 'bn'
-                    ? `আগামী ${windowHours} ঘণ্টার সময়সূচি (${schedulePlan.windowCount}টি বাস):`
-                    : `Next ${windowHours} Hours Schedule (${schedulePlan.windowCount} buses):`}
-              </strong>
-              {schedulePlan.serviceEnded || schedulePlan.windowCount === 0 ? (
-                <span className="badge" style={{ background: '#fff1f2', color: '#be123c' }}>
-                  {lang === 'bn'
-                    ? `আজ আর বাস নেই — কাল প্রথম বাস ${formatMinsToClock(schedulePlan.firstBusMins)}`
-                    : `No bus in this window — tomorrow first ${formatMinsToClock(schedulePlan.firstBusMins)}`}
-                </span>
-              ) : (
-                <>
-                  {schedulePlan.windowDepartures.slice(0, 8).map((mins, slotIdx) => (
-                    <span
-                      key={`${firstLeg.route.id}-win-${mins}`}
-                      className="badge"
-                      style={{
-                        background: slotIdx < 3 ? '#fff7ed' : '#f1f5f9',
-                        color: slotIdx < 3 ? '#c2410c' : '#334155',
-                        border: slotIdx < 3 ? '1px solid #fed7aa' : '1px solid #e2e8f0'
-                      }}
-                    >
-                      {formatMinsToClock(mins)}
-                    </span>
-                  ))}
-                  {schedulePlan.windowDepartures.length > 8 && (
-                    <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700 }}>
-                      +{schedulePlan.windowDepartures.length - 8} {lang === 'bn' ? 'আরও' : 'more'}
-                    </span>
-                  )}
-                  <span style={{ color: '#64748b', fontSize: '0.74rem' }}>
-                    • {lang === 'bn' ? 'শেষ বাস ধরতে' : 'Board last bus by'} {formatMinsToClock(schedulePlan.leaveByMins)}
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-        )}
-
-        {firstLeg.boardingHint && (
-          <div className="hint-box">
-            <strong>{lang === 'bn' ? 'কোথায় দাঁড়াবেন:' : 'Where to stand:'}</strong>{' '}
-            {lang === 'bn' ? firstLeg.boardingHint.bn : firstLeg.boardingHint.en}
-          </div>
-        )}
-
-        {secondLeg?.boardingHint && (
-          <div className="hint-box">
-            <strong>
-              {lang === 'bn'
-                ? `বদলের পর (${secondLeg.route.number}):`
-                : `At transfer (${secondLeg.route.number}):`}
-            </strong>{' '}
-            {lang === 'bn' ? secondLeg.boardingHint.bn : secondLeg.boardingHint.en}
-          </div>
-        )}
-
-        {matchingReport?.hintText && (
-          <div style={{ fontSize: '0.78rem', color: '#065f46', background: '#f0fdf4', padding: '7px 10px', borderRadius: 8 }}>
-            <strong>{lang === 'bn' ? 'যাত্রী নোট:' : 'Crowd note:'}</strong> {matchingReport.hintText}
-          </div>
-        )}
-
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
           <button
             type="button"
             className="btn-dark"
             onClick={() => onInspectMap(journey)}
           >
             <Navigation size={15} />
-            {lang === 'bn' ? 'Mor Map-এ দেখুন' : 'View on Mor Map'}
+            {lang === 'bn' ? 'ম্যাপে দেখুন' : 'View on Map'}
           </button>
           <button
             type="button"
             className="btn-ghost"
-            onClick={() => onInspectFare(firstLeg.route.id, firstLeg.fromStop.id, firstLeg.toStop.id)}
+            style={
+              isDetailsOpen
+                ? { background: '#fff7ed', borderColor: '#fed7aa', color: '#c2410c' }
+                : undefined
+            }
+            onClick={() => setExpandedDetailsKey(isDetailsOpen ? null : speakKey)}
           >
-            <IndianRupee size={15} />
-            {lang === 'bn' ? 'ধাপ অনুযায়ী ভাড়া' : 'Stage Fare Breakdown'}
+            {isDetailsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            {isDetailsOpen
+              ? lang === 'bn'
+                ? 'তথ্য লুকান'
+                : 'Hide Details'
+              : lang === 'bn'
+                ? 'বিস্তারিত দেখুন'
+                : 'Details & Fares'}
           </button>
           {schedulePlan && (
             <button
@@ -720,27 +568,149 @@ export function MorSearchTab({
                   ? 'টাইমটেবিল লুকান'
                   : 'Hide Timetable'
                 : lang === 'bn'
-                  ? `পূর্ণ টাইমটেবিল (${schedulePlan.fullTimetable.length})`
-                  : `Full Timetable (${schedulePlan.fullTimetable.length})`}
-            </button>
-          )}
-          {isTtsSupported() && (
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => handleSpeakJourney(journey, speakKey)}
-            >
-              {isSpeaking ? <VolumeX size={15} /> : <Volume2 size={15} />}
-              {isSpeaking
-                ? lang === 'bn'
-                  ? 'থামান'
-                  : 'Stop Audio'
-                : lang === 'bn'
-                  ? 'শুনুন'
-                  : 'Listen'}
+                  ? `টাইমটেবিল (${schedulePlan.fullTimetable.length})`
+                  : `Timetable (${schedulePlan.fullTimetable.length})`}
             </button>
           )}
         </div>
+
+        {isDetailsOpen && (
+          <div
+            className="stack"
+            style={{
+              padding: '10px 12px',
+              borderRadius: 10,
+              background: '#f8fafc',
+              border: '1px solid var(--border)',
+              gap: 8
+            }}
+          >
+            <div className="fare-box" style={{ background: '#fff', border: '1px solid var(--border)' }}>
+              <span>
+                <IndianRupee size={13} style={{ verticalAlign: 'middle' }} />
+                <strong>{lang === 'bn' ? 'প্রচলিত ভাড়া:' : 'Typical Fare:'}</strong> ₹
+                {journey.totalTypicalFareInr}
+              </span>
+              <span style={{ color: '#64748b' }}>
+                ({lang === 'bn' ? 'সরকারি স্ল্যাব:' : 'Official slab:'} ₹
+                {journey.totalOfficialFareInr})
+              </span>
+              <span style={{ color: '#64748b' }}>
+                {lang === 'bn' ? 'প্রতি' : 'Every'} {firstLeg.route.frequencyMins}{' '}
+                {lang === 'bn' ? 'মি.' : 'min'}
+              </span>
+              {firstLeg.route.yatriSathiCovered && (
+                <span className="badge badge-ys">
+                  {lang === 'bn' ? 'Yatri Sathi সহায়ক' : 'Also on Yatri Sathi'}
+                </span>
+              )}
+              {matchingReport && (
+                <span className="badge" style={{ background: '#ecfdf5', color: '#065f46' }}>
+                  ✓ {matchingReport.confirmations} {lang === 'bn' ? 'জন যাচাই করেছে' : 'crowd verified'}
+                </span>
+              )}
+            </div>
+
+            {schedulePlan && (
+              <div className="stack" style={{ gap: 6, fontSize: '0.79rem' }}>
+                {plannedMinsToday === null && upcomingBuses.length > 0 && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <strong style={{ color: '#0f172a' }}>
+                      {lang === 'bn'
+                        ? `পরবর্তী ৩টি বাস (${firstLeg.fromStop.nameBn}):`
+                        : `Next 3 Buses (${firstLeg.fromStop.nameEn}):`}
+                    </strong>
+                    {upcomingBuses.map((bus) => {
+                      const clockStr = new Date(bus.arrivalMs).toLocaleTimeString([], {
+                        hour: 'numeric',
+                        minute: '2-digit'
+                      });
+                      const isLive = bus.source === 'live';
+                      return (
+                        <span
+                          key={bus.id}
+                          className="badge"
+                          style={{
+                            background: isLive ? '#ecfdf5' : '#fff',
+                            color: isLive ? '#065f46' : '#334155',
+                            border: `1px solid ${isLive ? '#a7f3d0' : '#cbd5e1'}`
+                          }}
+                        >
+                          {isLive ? '● LIVE ' : ''}
+                          {clockStr} ({lang === 'bn' ? `${bus.etaMins} মি.` : `in ${bus.etaMins}m`})
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <strong style={{ color: '#0f172a' }}>
+                    {lang === 'bn'
+                      ? `আগামী ${windowHours} ঘণ্টা (${schedulePlan.windowCount}টি):`
+                      : `Next ${windowHours} hrs (${schedulePlan.windowCount}):`}
+                  </strong>
+                  {schedulePlan.serviceEnded || schedulePlan.windowCount === 0 ? (
+                    <span className="badge" style={{ background: '#fff1f2', color: '#be123c' }}>
+                      {lang === 'bn'
+                        ? `আজ আর বাস নেই — কাল প্রথম ${formatMinsToClock(schedulePlan.firstBusMins)}`
+                        : `No bus in window — tomorrow first ${formatMinsToClock(schedulePlan.firstBusMins)}`}
+                    </span>
+                  ) : (
+                    schedulePlan.windowDepartures.slice(0, 8).map((mins, slotIdx) => (
+                      <span
+                        key={`${firstLeg.route.id}-win-${mins}`}
+                        className="badge"
+                        style={{
+                          background: slotIdx < 3 ? '#fff7ed' : '#fff',
+                          color: slotIdx < 3 ? '#c2410c' : '#334155',
+                          border: slotIdx < 3 ? '1px solid #fed7aa' : '1px solid #e2e8f0'
+                        }}
+                      >
+                        {formatMinsToClock(mins)}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+
+            {firstLeg.boardingHint && (
+              <div className="hint-box">
+                <strong>{lang === 'bn' ? 'কোথায় দাঁড়াবেন:' : 'Where to stand:'}</strong>{' '}
+                {lang === 'bn' ? firstLeg.boardingHint.bn : firstLeg.boardingHint.en}
+              </div>
+            )}
+
+            {secondLeg?.boardingHint && (
+              <div className="hint-box">
+                <strong>
+                  {lang === 'bn'
+                    ? `বদলের পর (${secondLeg.route.number}):`
+                    : `At transfer (${secondLeg.route.number}):`}
+                </strong>{' '}
+                {lang === 'bn' ? secondLeg.boardingHint.bn : secondLeg.boardingHint.en}
+              </div>
+            )}
+
+            {matchingReport?.hintText && (
+              <div style={{ fontSize: '0.78rem', color: '#065f46', background: '#f0fdf4', padding: '7px 10px', borderRadius: 8 }}>
+                <strong>{lang === 'bn' ? 'যাত্রী নোট:' : 'Crowd note:'}</strong> {matchingReport.hintText}
+              </div>
+            )}
+
+            <div>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => onInspectFare(firstLeg.route.id, firstLeg.fromStop.id, firstLeg.toStop.id)}
+              >
+                <IndianRupee size={14} />
+                {lang === 'bn' ? 'ধাপ অনুযায়ী ভাড়া দেখুন' : 'Stage Fare Breakdown'}
+              </button>
+            </div>
+          </div>
+        )}
 
         {isTimetableOpen && schedulePlan && (
           <div
@@ -924,10 +894,11 @@ export function MorSearchTab({
               const toMatch = searchStops(toDraft, 1)[0] || getStopById(toId);
               if (toMatch) setToId(toMatch.id);
               if (matched && toMatch) {
-                setVoiceStatus(
+                setHasSearched(true);
+                setSearchStatus(
                   lang === 'bn'
                     ? `রুট আপডেট হয়েছে: ${matched.nameBn} → ${toMatch.nameBn}`
-                    : `Updated route: ${matched.nameEn} → ${toMatch.nameEn}`
+                    : `Showing buses: ${matched.nameEn} → ${toMatch.nameEn}`
                 );
               }
             }}
@@ -946,10 +917,11 @@ export function MorSearchTab({
               const fromMatch = searchStops(fromDraft, 1)[0] || getStopById(fromId);
               if (fromMatch) setFromId(fromMatch.id);
               if (fromMatch && matched) {
-                setVoiceStatus(
+                setHasSearched(true);
+                setSearchStatus(
                   lang === 'bn'
                     ? `রুট আপডেট হয়েছে: ${fromMatch.nameBn} → ${matched.nameBn}`
-                    : `Updated route: ${fromMatch.nameEn} → ${matched.nameEn}`
+                    : `Showing buses: ${fromMatch.nameEn} → ${matched.nameEn}`
                 );
               }
             }}
@@ -958,7 +930,8 @@ export function MorSearchTab({
           />
 
           <button type="submit" className="btn-primary">
-            {lang === 'bn' ? 'এন্টার' : 'Enter'}
+            <Search size={15} />
+            {lang === 'bn' ? 'বাস খুঁজুন' : 'Find Buses'}
           </button>
         </div>
 
@@ -1064,156 +1037,60 @@ export function MorSearchTab({
               <ArrowLeftRight size={14} />
               {lang === 'bn' ? 'উল্টে দিন' : 'Swap'}
             </button>
-            <button
-              type="button"
-              className="btn-ghost"
-              style={
-                listening
-                  ? { background: '#fef2f2', borderColor: '#fecaca', color: '#be123c' }
-                  : undefined
-              }
-              onClick={handleVoiceCapture}
-            >
-              {listening ? <MicOff size={14} /> : <Mic size={14} />}
-              {listening
-                ? lang === 'bn'
-                  ? 'থামান...'
-                  : 'Stop'
-                : lang === 'bn'
-                  ? 'ভয়েস'
-                  : 'Voice'}
-            </button>
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => setShowVoicePanel((prev) => !prev)}
-            >
-              <Sparkles size={13} />
-              {lang === 'bn' ? 'বাক্যে খুঁজুন' : 'Phrase / Audio Options'}
-            </button>
           </div>
-
-          {isTtsSupported() && (
-            <button
-              type="button"
-              className="btn-ghost"
-              style={
-                autoSpeak
-                  ? { background: '#ecfdf5', borderColor: '#a7f3d0', color: '#047857' }
-                  : undefined
-              }
-              onClick={() => {
-                if (autoSpeak) stopSpeaking();
-                setAutoSpeak((prev) => !prev);
-              }}
-            >
-              {autoSpeak ? <Volume2 size={14} /> : <VolumeX size={14} />}
-              {lang === 'bn' ? 'উত্তর শোনান' : 'Auto-speak'}
-            </button>
-          )}
         </div>
 
-        {showVoicePanel && (
-          <div className="stack" style={{ paddingTop: 10, borderTop: '1px solid var(--border)', gap: 10 }}>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-              <input
-                className="text-input"
-                style={{ flex: '1 1 220px' }}
-                value={voiceInput}
-                onChange={(e) => setVoiceInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    applyNaturalQuery(voiceInput);
-                  }
-                }}
-                placeholder={
-                  lang === 'bn'
-                    ? 'যেমন: গড়িয়াহাট থেকে ধর্মতলা বা "হাওড়া যাব"...'
-                    : 'Type natural phrase e.g. "Hudco theke Howrah" or "Sector 5 jabo"...'
-                }
-              />
-              <button
-                type="button"
-                className="btn-dark"
-                style={{ height: 42 }}
-                onClick={() => applyNaturalQuery(voiceInput)}
-              >
-                {lang === 'bn' ? 'খুঁজুন' : 'Match'}
-              </button>
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setVoiceLang((prev) => (prev === 'bn-IN' ? 'en-IN' : 'bn-IN'))}
-              >
-                {voiceLang === 'bn-IN' ? 'বাংলা (bn-IN)' : 'English (en-IN)'}
-              </button>
-              {indicAsrAvailable && (
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  style={
-                    useIndicAsr
-                      ? { background: '#0f172a', color: '#fff', borderColor: '#0f172a' }
-                      : undefined
-                  }
-                  onClick={() => setUseIndicAsr((prev) => !prev)}
-                >
-                  {useIndicAsr ? 'IndicConformer ON' : 'Use IndicConformer'}
-                </button>
-              )}
-            </div>
-
-            <div className="chip-row">
-              {VOICE_EXAMPLES.map((ex) => (
-                <button
-                  key={ex}
-                  type="button"
-                  className="btn-ghost"
-                  onClick={() => applyNaturalQuery(ex)}
-                >
-                  “{ex}”
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {voiceStatus && (
+        {searchStatus && (
           <div style={{ fontSize: '0.82rem', color: 'var(--sky)', fontWeight: 600 }}>
-            {voiceStatus}
+            {searchStatus}
           </div>
         )}
       </form>
 
-      {/* 2. Available & Upcoming Buses Directly Below Search Bar */}
-      <div className="stack">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 style={{ margin: 0, fontSize: '1.02rem' }}>
-            {lang === 'bn' ? 'সরাসরি বাস' : 'Direct Buses'} ({journeys.direct.length})
-          </h2>
+      {/* 2. Available & Upcoming Buses — Shown ONLY after the user searches */}
+      {!hasSearched ? (
+        <div
+          className="card"
+          style={{
+            textAlign: 'center',
+            padding: '22px 16px',
+            color: 'var(--muted)',
+            fontSize: '0.9rem'
+          }}
+        >
+          {lang === 'bn'
+            ? 'সরাসরি বাস ও সময়সূচি দেখতে উপরে "কোথা থেকে" ও "কোথায় যাবেন" বেছে নিয়ে "বাস খুঁজুন" বা এন্টার চাপুন।'
+            : 'Select your From & To stops above and click Find Buses (or press Enter) to view direct and transfer routes.'}
         </div>
-
-        {sortedDirectJourneys.length === 0 ? (
-          <div className="card" style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-            {lang === 'bn'
-              ? 'এই দুটি মোড়ের মধ্যে সরাসরি রুট পাওয়া যায়নি। নিচে ১-বদল (1-change) রুট দেখুন।'
-              : 'No direct bus between these stops. Check 1-change transfer options below.'}
-          </div>
-        ) : (
-          sortedDirectJourneys.map(renderJourneyCard)
-        )}
-
-        {journeys.transfers.length > 0 && (
-          <>
-            <h2 style={{ margin: '6px 0 0', fontSize: '1.02rem' }}>
-              {lang === 'bn' ? '১ বার বাস বদলে যান' : '1-Change Transfer Options'} (
-              {journeys.transfers.length})
+      ) : (
+        <div className="stack">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h2 style={{ margin: 0, fontSize: '1.02rem' }}>
+              {lang === 'bn' ? 'সরাসরি বাস' : 'Direct Buses'} ({journeys.direct.length})
             </h2>
-            {journeys.transfers.map(renderJourneyCard)}
-          </>
-        )}
-      </div>
+          </div>
+
+          {sortedDirectJourneys.length === 0 ? (
+            <div className="card" style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
+              {lang === 'bn'
+                ? 'এই দুটি মোড়ের মধ্যে সরাসরি রুট পাওয়া যায়নি। নিচে ১-বদল (1-change) রুট দেখুন।'
+                : 'No direct bus between these stops. Check 1-change transfer options below.'}
+            </div>
+          ) : (
+            sortedDirectJourneys.map(renderJourneyCard)
+          )}
+
+          {journeys.transfers.length > 0 && (
+            <>
+              <h2 style={{ margin: '6px 0 0', fontSize: '1.02rem' }}>
+                {lang === 'bn' ? '১ বার বাস বদলে যান' : '1-Change Transfer Options'} (
+                {journeys.transfers.length})
+              </h2>
+              {journeys.transfers.map(renderJourneyCard)}
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
